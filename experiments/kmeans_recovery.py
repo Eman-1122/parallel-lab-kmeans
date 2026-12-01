@@ -11,7 +11,7 @@ from lab.experiment import Experiment
 
 
 CONFIG = dict(algorithm="kmeans", mode="distributed", scheduling="static",
-              size=1_000_000, clusters=7, workers=2, chunk_size=10_000,
+              size=1_000_000, clusters=20, workers=2, chunk_size=10_000,
               seed=42, max_iter=15, repetitions=1)
 
 
