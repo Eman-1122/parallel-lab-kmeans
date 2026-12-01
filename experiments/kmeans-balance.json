@@ -1,0 +1,2945 @@
+[
+  {
+    "policy": "static",
+    "repeat": 1,
+    "elapsed_s": 0.60462679999182,
+    "total_points": 1604800,
+    "inertia": 1302808.8970727946,
+    "workers": {
+      "process-1": {
+        "busy_s": 0.246208900003694,
+        "tasks": 8,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 40020
+      },
+      "process-2": {
+        "busy_s": 0.0008373000600840896,
+        "tasks": 8,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 10412
+      },
+      "process-3": {
+        "busy_s": 0.0007888000109232962,
+        "tasks": 8,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 48204
+      },
+      "process-4": {
+        "busy_s": 0.0008368000271730125,
+        "tasks": 8,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 20764
+      }
+    },
+    "timeline": [
+      {
+        "stage": 1,
+        "task": 1,
+        "worker": "process-1",
+        "pid": 40020,
+        "start_s": 0.2815806999860797,
+        "end_s": 0.3156191000016406,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 2,
+        "worker": "process-1",
+        "pid": 40020,
+        "start_s": 0.31562969999504276,
+        "end_s": 0.3452977999986615,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 3,
+        "worker": "process-1",
+        "pid": 40020,
+        "start_s": 0.3453084999928251,
+        "end_s": 0.3747840999858454,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 4,
+        "worker": "process-1",
+        "pid": 40020,
+        "start_s": 0.3747960999899078,
+        "end_s": 0.40537309998762794,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 5,
+        "worker": "process-1",
+        "pid": 40020,
+        "start_s": 0.4053829000040423,
+        "end_s": 0.4361849999986589,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 6,
+        "worker": "process-1",
+        "pid": 40020,
+        "start_s": 0.43619479998596944,
+        "end_s": 0.46601449997979216,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 7,
+        "worker": "process-1",
+        "pid": 40020,
+        "start_s": 0.46602619998157024,
+        "end_s": 0.4957642999943346,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 8,
+        "worker": "process-1",
+        "pid": 40020,
+        "start_s": 0.4957721999962814,
+        "end_s": 0.5278620999888517,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 9,
+        "worker": "process-2",
+        "pid": 10412,
+        "start_s": 0.30060210000374354,
+        "end_s": 0.3008827999874484,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 10,
+        "worker": "process-2",
+        "pid": 10412,
+        "start_s": 0.30088539997814223,
+        "end_s": 0.3009827999921981,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 11,
+        "worker": "process-2",
+        "pid": 10412,
+        "start_s": 0.30098489997908473,
+        "end_s": 0.3010638999985531,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 12,
+        "worker": "process-2",
+        "pid": 10412,
+        "start_s": 0.3010655999823939,
+        "end_s": 0.3011419999820646,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 13,
+        "worker": "process-2",
+        "pid": 10412,
+        "start_s": 0.3011437999957707,
+        "end_s": 0.3012215000053402,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 14,
+        "worker": "process-2",
+        "pid": 10412,
+        "start_s": 0.30122329998994246,
+        "end_s": 0.301300999999512,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 15,
+        "worker": "process-2",
+        "pid": 10412,
+        "start_s": 0.3013026999833528,
+        "end_s": 0.30137800000375137,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 16,
+        "worker": "process-2",
+        "pid": 10412,
+        "start_s": 0.3013797999883536,
+        "end_s": 0.3014528999920003,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 17,
+        "worker": "process-3",
+        "pid": 48204,
+        "start_s": 0.30825189998722635,
+        "end_s": 0.30850139999529347,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 18,
+        "worker": "process-3",
+        "pid": 48204,
+        "start_s": 0.3085039999859873,
+        "end_s": 0.3085969999956433,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 19,
+        "worker": "process-3",
+        "pid": 48204,
+        "start_s": 0.308598899981007,
+        "end_s": 0.3086763999890536,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 20,
+        "worker": "process-3",
+        "pid": 48204,
+        "start_s": 0.3086782000027597,
+        "end_s": 0.3087550000054762,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 21,
+        "worker": "process-3",
+        "pid": 48204,
+        "start_s": 0.30875659998855554,
+        "end_s": 0.3088322999828961,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 22,
+        "worker": "process-3",
+        "pid": 48204,
+        "start_s": 0.30883409999660216,
+        "end_s": 0.3089101999939885,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 23,
+        "worker": "process-3",
+        "pid": 48204,
+        "start_s": 0.3089118999778293,
+        "end_s": 0.3089824999915436,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 24,
+        "worker": "process-3",
+        "pid": 48204,
+        "start_s": 0.3089841000037268,
+        "end_s": 0.30905369998072274,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 25,
+        "worker": "process-4",
+        "pid": 20764,
+        "start_s": 0.3109239999903366,
+        "end_s": 0.31118429999332875,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 26,
+        "worker": "process-4",
+        "pid": 20764,
+        "start_s": 0.3111870999855455,
+        "end_s": 0.31128520000493154,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 27,
+        "worker": "process-4",
+        "pid": 20764,
+        "start_s": 0.31128729999181814,
+        "end_s": 0.3113649000006262,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 28,
+        "worker": "process-4",
+        "pid": 20764,
+        "start_s": 0.3113664999837056,
+        "end_s": 0.31145429998287,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 29,
+        "worker": "process-4",
+        "pid": 20764,
+        "start_s": 0.3114560999965761,
+        "end_s": 0.3115414999774657,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 30,
+        "worker": "process-4",
+        "pid": 20764,
+        "start_s": 0.31154319999041036,
+        "end_s": 0.31162039999617264,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 31,
+        "worker": "process-4",
+        "pid": 20764,
+        "start_s": 0.311621999979252,
+        "end_s": 0.3116961999912746,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 32,
+        "worker": "process-4",
+        "pid": 20764,
+        "start_s": 0.31169810000574216,
+        "end_s": 0.31177430000388995,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "policy": "static",
+    "repeat": 2,
+    "elapsed_s": 0.5864235000044573,
+    "total_points": 1604800,
+    "inertia": 1302808.8970727946,
+    "workers": {
+      "process-1": {
+        "busy_s": 0.23846350001986139,
+        "tasks": 8,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 34360
+      },
+      "process-2": {
+        "busy_s": 0.0008703000203240663,
+        "tasks": 8,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 42788
+      },
+      "process-3": {
+        "busy_s": 0.0008104000007733703,
+        "tasks": 8,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 18256
+      },
+      "process-4": {
+        "busy_s": 0.000850100041134283,
+        "tasks": 8,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 46552
+      }
+    },
+    "timeline": [
+      {
+        "stage": 1,
+        "task": 1,
+        "worker": "process-1",
+        "pid": 34360,
+        "start_s": 0.26928080001380295,
+        "end_s": 0.30132930001127534,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 2,
+        "worker": "process-1",
+        "pid": 34360,
+        "start_s": 0.30133819999173284,
+        "end_s": 0.3305443999997806,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 3,
+        "worker": "process-1",
+        "pid": 34360,
+        "start_s": 0.3305513999948744,
+        "end_s": 0.359289699990768,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 4,
+        "worker": "process-1",
+        "pid": 34360,
+        "start_s": 0.3592968999873847,
+        "end_s": 0.3894193999876734,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 5,
+        "worker": "process-1",
+        "pid": 34360,
+        "start_s": 0.3894266999850515,
+        "end_s": 0.41992580000078306,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 6,
+        "worker": "process-1",
+        "pid": 34360,
+        "start_s": 0.41993709999951534,
+        "end_s": 0.4492154000035953,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 7,
+        "worker": "process-1",
+        "pid": 34360,
+        "start_s": 0.44922810001298785,
+        "end_s": 0.47768310000537895,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 8,
+        "worker": "process-1",
+        "pid": 34360,
+        "start_s": 0.47768929999438114,
+        "end_s": 0.5078049000003375,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 9,
+        "worker": "process-2",
+        "pid": 42788,
+        "start_s": 0.2568064999941271,
+        "end_s": 0.25710950000211596,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 10,
+        "worker": "process-2",
+        "pid": 42788,
+        "start_s": 0.25711219999357127,
+        "end_s": 0.257212199998321,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 11,
+        "worker": "process-2",
+        "pid": 42788,
+        "start_s": 0.25721420001355,
+        "end_s": 0.2573037999973167,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 12,
+        "worker": "process-2",
+        "pid": 42788,
+        "start_s": 0.25730560001102276,
+        "end_s": 0.25738140000612475,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 13,
+        "worker": "process-2",
+        "pid": 42788,
+        "start_s": 0.25738309998996556,
+        "end_s": 0.2574640999955591,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 14,
+        "worker": "process-2",
+        "pid": 42788,
+        "start_s": 0.2574660000100266,
+        "end_s": 0.2575414000020828,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 15,
+        "worker": "process-2",
+        "pid": 42788,
+        "start_s": 0.2575430999859236,
+        "end_s": 0.2576147000072524,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 16,
+        "worker": "process-2",
+        "pid": 42788,
+        "start_s": 0.25761649999185465,
+        "end_s": 0.25769040000159293,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 17,
+        "worker": "process-3",
+        "pid": 18256,
+        "start_s": 0.28933989998768084,
+        "end_s": 0.2896005999937188,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 18,
+        "worker": "process-3",
+        "pid": 18256,
+        "start_s": 0.289603100012755,
+        "end_s": 0.28969979999237694,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 19,
+        "worker": "process-3",
+        "pid": 18256,
+        "start_s": 0.289701600006083,
+        "end_s": 0.2897780000057537,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 20,
+        "worker": "process-3",
+        "pid": 18256,
+        "start_s": 0.2897796999895945,
+        "end_s": 0.289855200011516,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 21,
+        "worker": "process-3",
+        "pid": 18256,
+        "start_s": 0.28985679999459535,
+        "end_s": 0.2899361999880057,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 22,
+        "worker": "process-3",
+        "pid": 18256,
+        "start_s": 0.2899379000009503,
+        "end_s": 0.29001419999985956,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 23,
+        "worker": "process-3",
+        "pid": 18256,
+        "start_s": 0.29001580001204275,
+        "end_s": 0.2900872000027448,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 24,
+        "worker": "process-3",
+        "pid": 18256,
+        "start_s": 0.2900888999865856,
+        "end_s": 0.29016289999708533,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 25,
+        "worker": "process-4",
+        "pid": 46552,
+        "start_s": 0.29826529999263585,
+        "end_s": 0.2985618000093382,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 26,
+        "worker": "process-4",
+        "pid": 46552,
+        "start_s": 0.2985649000038393,
+        "end_s": 0.29867220000596717,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 27,
+        "worker": "process-4",
+        "pid": 46552,
+        "start_s": 0.2986740999913309,
+        "end_s": 0.29875230000470765,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 28,
+        "worker": "process-4",
+        "pid": 46552,
+        "start_s": 0.29875399998854846,
+        "end_s": 0.29883019998669624,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 29,
+        "worker": "process-4",
+        "pid": 46552,
+        "start_s": 0.2988318999996409,
+        "end_s": 0.29890540000633337,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 30,
+        "worker": "process-4",
+        "pid": 46552,
+        "start_s": 0.2989070999901742,
+        "end_s": 0.29898180000600405,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 31,
+        "worker": "process-4",
+        "pid": 46552,
+        "start_s": 0.2989833999890834,
+        "end_s": 0.2990564999927301,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 32,
+        "worker": "process-4",
+        "pid": 46552,
+        "start_s": 0.2990583000064362,
+        "end_s": 0.29912889999104664,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "policy": "static",
+    "repeat": 3,
+    "elapsed_s": 0.5848233999859076,
+    "total_points": 1604800,
+    "inertia": 1302808.8970727946,
+    "workers": {
+      "process-1": {
+        "busy_s": 0.23771000004489906,
+        "tasks": 8,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 45028
+      },
+      "process-2": {
+        "busy_s": 0.0009630999993532896,
+        "tasks": 8,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 30412
+      },
+      "process-3": {
+        "busy_s": 0.0009674000320956111,
+        "tasks": 8,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 45824
+      },
+      "process-4": {
+        "busy_s": 0.0008781000506132841,
+        "tasks": 8,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 9332
+      }
+    },
+    "timeline": [
+      {
+        "stage": 1,
+        "task": 1,
+        "worker": "process-1",
+        "pid": 45028,
+        "start_s": 0.27074040001025423,
+        "end_s": 0.30264490001718514,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 2,
+        "worker": "process-1",
+        "pid": 45028,
+        "start_s": 0.3026525000168476,
+        "end_s": 0.332563800009666,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 3,
+        "worker": "process-1",
+        "pid": 45028,
+        "start_s": 0.33257420000154525,
+        "end_s": 0.3604516000195872,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 4,
+        "worker": "process-1",
+        "pid": 45028,
+        "start_s": 0.3604590000177268,
+        "end_s": 0.39019900001585484,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 5,
+        "worker": "process-1",
+        "pid": 45028,
+        "start_s": 0.390204299998004,
+        "end_s": 0.41888810001546517,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 6,
+        "worker": "process-1",
+        "pid": 45028,
+        "start_s": 0.41889490000903606,
+        "end_s": 0.4490632000088226,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 7,
+        "worker": "process-1",
+        "pid": 45028,
+        "start_s": 0.4490734999999404,
+        "end_s": 0.4783733999938704,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 8,
+        "worker": "process-1",
+        "pid": 45028,
+        "start_s": 0.47838089999277145,
+        "end_s": 0.5085057000105735,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 9,
+        "worker": "process-2",
+        "pid": 30412,
+        "start_s": 0.25359279999975115,
+        "end_s": 0.2539448000025004,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 10,
+        "worker": "process-2",
+        "pid": 30412,
+        "start_s": 0.25394779999624006,
+        "end_s": 0.25405449999379925,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 11,
+        "worker": "process-2",
+        "pid": 30412,
+        "start_s": 0.2540566000097897,
+        "end_s": 0.2541363000054844,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 12,
+        "worker": "process-2",
+        "pid": 30412,
+        "start_s": 0.25413790001766756,
+        "end_s": 0.2542115999967791,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 13,
+        "worker": "process-2",
+        "pid": 30412,
+        "start_s": 0.2542132000089623,
+        "end_s": 0.25434330001007766,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 14,
+        "worker": "process-2",
+        "pid": 30412,
+        "start_s": 0.25434499999391846,
+        "end_s": 0.25442280000424944,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 15,
+        "worker": "process-2",
+        "pid": 30412,
+        "start_s": 0.25442440001643263,
+        "end_s": 0.2544973000185564,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 16,
+        "worker": "process-2",
+        "pid": 30412,
+        "start_s": 0.2544990000023972,
+        "end_s": 0.2545692000130657,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 17,
+        "worker": "process-3",
+        "pid": 45824,
+        "start_s": 0.292411100002937,
+        "end_s": 0.29266100001404993,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 18,
+        "worker": "process-3",
+        "pid": 45824,
+        "start_s": 0.2926638000062667,
+        "end_s": 0.2927659999986645,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 19,
+        "worker": "process-3",
+        "pid": 45824,
+        "start_s": 0.2927683000161778,
+        "end_s": 0.29284280000138097,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 20,
+        "worker": "process-3",
+        "pid": 45824,
+        "start_s": 0.29284440001356415,
+        "end_s": 0.29291710001416504,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 21,
+        "worker": "process-3",
+        "pid": 45824,
+        "start_s": 0.2929186999972444,
+        "end_s": 0.29301580000901595,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 22,
+        "worker": "process-3",
+        "pid": 45824,
+        "start_s": 0.2930175999936182,
+        "end_s": 0.29320430001826026,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 23,
+        "worker": "process-3",
+        "pid": 45824,
+        "start_s": 0.2932089999958407,
+        "end_s": 0.2933134000049904,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 24,
+        "worker": "process-3",
+        "pid": 45824,
+        "start_s": 0.29331550002098083,
+        "end_s": 0.2933954000181984,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 25,
+        "worker": "process-4",
+        "pid": 9332,
+        "start_s": 0.2926353999937419,
+        "end_s": 0.29287940001813695,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 26,
+        "worker": "process-4",
+        "pid": 9332,
+        "start_s": 0.29288270001416095,
+        "end_s": 0.2929969000106212,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 27,
+        "worker": "process-4",
+        "pid": 9332,
+        "start_s": 0.2929989999975078,
+        "end_s": 0.2931127000192646,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 28,
+        "worker": "process-4",
+        "pid": 9332,
+        "start_s": 0.29311880000750534,
+        "end_s": 0.29321930001606233,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 29,
+        "worker": "process-4",
+        "pid": 9332,
+        "start_s": 0.2932211000006646,
+        "end_s": 0.29331000000820495,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 30,
+        "worker": "process-4",
+        "pid": 9332,
+        "start_s": 0.29331189999356866,
+        "end_s": 0.29338930000085384,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 31,
+        "worker": "process-4",
+        "pid": 9332,
+        "start_s": 0.2933910000137985,
+        "end_s": 0.2934624000045005,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 32,
+        "worker": "process-4",
+        "pid": 9332,
+        "start_s": 0.29346410001744516,
+        "end_s": 0.29353210001136176,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "policy": "dynamic",
+    "repeat": 1,
+    "elapsed_s": 0.43388659998890944,
+    "total_points": 1604800,
+    "inertia": 1302808.8970727946,
+    "workers": {
+      "process-1": {
+        "busy_s": 0.07634419994428754,
+        "tasks": 16,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 14948
+      },
+      "process-2": {
+        "busy_s": 0.07598279998637736,
+        "tasks": 5,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 37808
+      },
+      "process-3": {
+        "busy_s": 0.07509739996748976,
+        "tasks": 9,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 43168
+      },
+      "process-4": {
+        "busy_s": 0.07332820000010543,
+        "tasks": 2,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 46612
+      }
+    },
+    "timeline": [
+      {
+        "stage": 1,
+        "task": 1,
+        "worker": "process-1",
+        "pid": 14948,
+        "start_s": 0.25955380001687445,
+        "end_s": 0.2969120999914594,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 2,
+        "worker": "process-2",
+        "pid": 37808,
+        "start_s": 0.26671820000046864,
+        "end_s": 0.30522259999997914,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 3,
+        "worker": "process-3",
+        "pid": 43168,
+        "start_s": 0.266455600009067,
+        "end_s": 0.30410229999688454,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 4,
+        "worker": "process-4",
+        "pid": 46612,
+        "start_s": 0.27450580001459457,
+        "end_s": 0.3126584000128787,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 5,
+        "worker": "process-1",
+        "pid": 14948,
+        "start_s": 0.3038036999932956,
+        "end_s": 0.34090609999839216,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 6,
+        "worker": "process-3",
+        "pid": 43168,
+        "start_s": 0.3109464000153821,
+        "end_s": 0.3474335999926552,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 7,
+        "worker": "process-2",
+        "pid": 37808,
+        "start_s": 0.31368530000327155,
+        "end_s": 0.35077640000963584,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 8,
+        "worker": "process-4",
+        "pid": 46612,
+        "start_s": 0.31976069998927414,
+        "end_s": 0.35493629999109544,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 9,
+        "worker": "process-1",
+        "pid": 14948,
+        "start_s": 0.342122100002598,
+        "end_s": 0.342296399991028,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 10,
+        "worker": "process-1",
+        "pid": 14948,
+        "start_s": 0.3429875000147149,
+        "end_s": 0.3431014000088908,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 11,
+        "worker": "process-1",
+        "pid": 14948,
+        "start_s": 0.3436165000020992,
+        "end_s": 0.3437285000109114,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 12,
+        "worker": "process-1",
+        "pid": 14948,
+        "start_s": 0.34423710001283325,
+        "end_s": 0.34434070001589134,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 13,
+        "worker": "process-1",
+        "pid": 14948,
+        "start_s": 0.3448054000036791,
+        "end_s": 0.3449084000021685,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 14,
+        "worker": "process-1",
+        "pid": 14948,
+        "start_s": 0.3458462000126019,
+        "end_s": 0.34597379999468103,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 15,
+        "worker": "process-1",
+        "pid": 14948,
+        "start_s": 0.3470608000061475,
+        "end_s": 0.34720270000980236,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 16,
+        "worker": "process-1",
+        "pid": 14948,
+        "start_s": 0.3478762000158895,
+        "end_s": 0.3480056000116747,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 17,
+        "worker": "process-3",
+        "pid": 43168,
+        "start_s": 0.3485453999892343,
+        "end_s": 0.3487609000003431,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 18,
+        "worker": "process-1",
+        "pid": 14948,
+        "start_s": 0.348641199991107,
+        "end_s": 0.348798999999417,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 19,
+        "worker": "process-3",
+        "pid": 43168,
+        "start_s": 0.3497037999914028,
+        "end_s": 0.3498346999986097,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 20,
+        "worker": "process-1",
+        "pid": 14948,
+        "start_s": 0.34983910000300966,
+        "end_s": 0.3499759999976959,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 21,
+        "worker": "process-3",
+        "pid": 43168,
+        "start_s": 0.3504712000139989,
+        "end_s": 0.3506288999924436,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 22,
+        "worker": "process-1",
+        "pid": 14948,
+        "start_s": 0.35088499999255873,
+        "end_s": 0.3510017000080552,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 23,
+        "worker": "process-3",
+        "pid": 43168,
+        "start_s": 0.3512473000155296,
+        "end_s": 0.3513663999910932,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 24,
+        "worker": "process-2",
+        "pid": 37808,
+        "start_s": 0.35191080000367947,
+        "end_s": 0.35205439999117516,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 25,
+        "worker": "process-1",
+        "pid": 14948,
+        "start_s": 0.3519162000156939,
+        "end_s": 0.3520942000031937,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 26,
+        "worker": "process-3",
+        "pid": 43168,
+        "start_s": 0.35218459999305196,
+        "end_s": 0.3522967000026256,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 27,
+        "worker": "process-2",
+        "pid": 37808,
+        "start_s": 0.3528609999921173,
+        "end_s": 0.3529905999894254,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 28,
+        "worker": "process-1",
+        "pid": 14948,
+        "start_s": 0.3530274000077043,
+        "end_s": 0.35317509999731556,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 29,
+        "worker": "process-3",
+        "pid": 43168,
+        "start_s": 0.35317839999333955,
+        "end_s": 0.3532966999919154,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 30,
+        "worker": "process-2",
+        "pid": 37808,
+        "start_s": 0.353541899996344,
+        "end_s": 0.3536559999920428,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 31,
+        "worker": "process-1",
+        "pid": 14948,
+        "start_s": 0.35402940001222305,
+        "end_s": 0.35417010000674054,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 32,
+        "worker": "process-3",
+        "pid": 43168,
+        "start_s": 0.3541186999937054,
+        "end_s": 0.35422860001563095,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "policy": "dynamic",
+    "repeat": 2,
+    "elapsed_s": 0.43242200001259334,
+    "total_points": 1604800,
+    "inertia": 1302808.8970727946,
+    "workers": {
+      "process-1": {
+        "busy_s": 0.07676039999932982,
+        "tasks": 17,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 47032
+      },
+      "process-2": {
+        "busy_s": 0.07616940001025796,
+        "tasks": 7,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 38664
+      },
+      "process-3": {
+        "busy_s": 0.07514619996072724,
+        "tasks": 6,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 42196
+      },
+      "process-4": {
+        "busy_s": 0.07537879998562858,
+        "tasks": 2,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 27408
+      }
+    },
+    "timeline": [
+      {
+        "stage": 1,
+        "task": 1,
+        "worker": "process-1",
+        "pid": 47032,
+        "start_s": 0.24884049998945557,
+        "end_s": 0.284493899991503,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 2,
+        "worker": "process-2",
+        "pid": 38664,
+        "start_s": 0.25622939999448135,
+        "end_s": 0.2927454999880865,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 3,
+        "worker": "process-3",
+        "pid": 42196,
+        "start_s": 0.25697560000116937,
+        "end_s": 0.2933578999945894,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 4,
+        "worker": "process-4",
+        "pid": 27408,
+        "start_s": 0.2744028999877628,
+        "end_s": 0.3147648999874946,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 5,
+        "worker": "process-1",
+        "pid": 47032,
+        "start_s": 0.29088809998938814,
+        "end_s": 0.3299835000070743,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 6,
+        "worker": "process-2",
+        "pid": 38664,
+        "start_s": 0.2996389000036288,
+        "end_s": 0.33864090000861324,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 7,
+        "worker": "process-3",
+        "pid": 42196,
+        "start_s": 0.3015482999908272,
+        "end_s": 0.33976329999859445,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 8,
+        "worker": "process-4",
+        "pid": 27408,
+        "start_s": 0.3219604000041727,
+        "end_s": 0.3569771999900695,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 9,
+        "worker": "process-1",
+        "pid": 47032,
+        "start_s": 0.3316989000013564,
+        "end_s": 0.331862099992577,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 10,
+        "worker": "process-1",
+        "pid": 47032,
+        "start_s": 0.3326952999923378,
+        "end_s": 0.3328624999849126,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 11,
+        "worker": "process-1",
+        "pid": 47032,
+        "start_s": 0.3335748999961652,
+        "end_s": 0.3337026000081096,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 12,
+        "worker": "process-1",
+        "pid": 47032,
+        "start_s": 0.33434020000277087,
+        "end_s": 0.33444549998966977,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 13,
+        "worker": "process-1",
+        "pid": 47032,
+        "start_s": 0.33510199998272583,
+        "end_s": 0.3352092999848537,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 14,
+        "worker": "process-1",
+        "pid": 47032,
+        "start_s": 0.3358214999898337,
+        "end_s": 0.33593760000076145,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 15,
+        "worker": "process-1",
+        "pid": 47032,
+        "start_s": 0.33655609999550506,
+        "end_s": 0.3366787999984808,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 16,
+        "worker": "process-1",
+        "pid": 47032,
+        "start_s": 0.3373736999928951,
+        "end_s": 0.33758839999791235,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 17,
+        "worker": "process-1",
+        "pid": 47032,
+        "start_s": 0.33824029998504557,
+        "end_s": 0.3383546999830287,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 18,
+        "worker": "process-1",
+        "pid": 47032,
+        "start_s": 0.3389450999966357,
+        "end_s": 0.3390583999862429,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 19,
+        "worker": "process-2",
+        "pid": 38664,
+        "start_s": 0.33971239998936653,
+        "end_s": 0.33984529998269863,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 20,
+        "worker": "process-1",
+        "pid": 47032,
+        "start_s": 0.33982470000046305,
+        "end_s": 0.3399636999820359,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 21,
+        "worker": "process-3",
+        "pid": 42196,
+        "start_s": 0.34095320000778884,
+        "end_s": 0.3411070999864023,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 22,
+        "worker": "process-1",
+        "pid": 47032,
+        "start_s": 0.34102369999163784,
+        "end_s": 0.34114319999935105,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 23,
+        "worker": "process-2",
+        "pid": 38664,
+        "start_s": 0.34118519999901764,
+        "end_s": 0.3413138999894727,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 24,
+        "worker": "process-3",
+        "pid": 42196,
+        "start_s": 0.3417409000103362,
+        "end_s": 0.3418619000003673,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 25,
+        "worker": "process-1",
+        "pid": 47032,
+        "start_s": 0.34219349999330007,
+        "end_s": 0.34234380000270903,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 26,
+        "worker": "process-2",
+        "pid": 38664,
+        "start_s": 0.34243879999849014,
+        "end_s": 0.34258160000899807,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 27,
+        "worker": "process-3",
+        "pid": 42196,
+        "start_s": 0.34285849999287166,
+        "end_s": 0.34300120000261813,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 28,
+        "worker": "process-1",
+        "pid": 47032,
+        "start_s": 0.34334859999944456,
+        "end_s": 0.3434762000106275,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 29,
+        "worker": "process-2",
+        "pid": 38664,
+        "start_s": 0.34368439999525435,
+        "end_s": 0.34381210000719875,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 30,
+        "worker": "process-3",
+        "pid": 42196,
+        "start_s": 0.34379270000499673,
+        "end_s": 0.34392399998614565,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 31,
+        "worker": "process-1",
+        "pid": 47032,
+        "start_s": 0.3440912000078242,
+        "end_s": 0.34421449998626485,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 32,
+        "worker": "process-2",
+        "pid": 38664,
+        "start_s": 0.34449819999281317,
+        "end_s": 0.34461739999824204,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "policy": "dynamic",
+    "repeat": 3,
+    "elapsed_s": 0.4313389000017196,
+    "total_points": 1604800,
+    "inertia": 1302808.8970727946,
+    "workers": {
+      "process-1": {
+        "busy_s": 0.07850639999378473,
+        "tasks": 17,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 43764
+      },
+      "process-2": {
+        "busy_s": 0.08105979999527335,
+        "tasks": 9,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 39304
+      },
+      "process-3": {
+        "busy_s": 0.07762070000171661,
+        "tasks": 2,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 36912
+      },
+      "process-4": {
+        "busy_s": 0.07764629999292083,
+        "tasks": 4,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 43884
+      }
+    },
+    "timeline": [
+      {
+        "stage": 1,
+        "task": 1,
+        "worker": "process-1",
+        "pid": 43764,
+        "start_s": 0.2516561000084039,
+        "end_s": 0.2893890000123065,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 2,
+        "worker": "process-2",
+        "pid": 39304,
+        "start_s": 0.25862840001354925,
+        "end_s": 0.298433699994348,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 3,
+        "worker": "process-3",
+        "pid": 36912,
+        "start_s": 0.26783769999747165,
+        "end_s": 0.30762209999375045,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 4,
+        "worker": "process-4",
+        "pid": 43884,
+        "start_s": 0.26773920000414364,
+        "end_s": 0.3076071999967098,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 5,
+        "worker": "process-1",
+        "pid": 43764,
+        "start_s": 0.29661730001680553,
+        "end_s": 0.3354956000111997,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 6,
+        "worker": "process-2",
+        "pid": 39304,
+        "start_s": 0.3058270000037737,
+        "end_s": 0.34629350001341663,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 7,
+        "worker": "process-4",
+        "pid": 43884,
+        "start_s": 0.31544219999341294,
+        "end_s": 0.352962100005243,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 8,
+        "worker": "process-3",
+        "pid": 36912,
+        "start_s": 0.31754479999653995,
+        "end_s": 0.35538110000197776,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 9,
+        "worker": "process-1",
+        "pid": 43764,
+        "start_s": 0.33753170000272803,
+        "end_s": 0.3377323000167962,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 10,
+        "worker": "process-1",
+        "pid": 43764,
+        "start_s": 0.3390652000089176,
+        "end_s": 0.3392529000120703,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 11,
+        "worker": "process-1",
+        "pid": 43764,
+        "start_s": 0.34021369999391027,
+        "end_s": 0.34033060001092963,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 12,
+        "worker": "process-1",
+        "pid": 43764,
+        "start_s": 0.341152900015004,
+        "end_s": 0.3412532999936957,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 13,
+        "worker": "process-1",
+        "pid": 43764,
+        "start_s": 0.34204590000445023,
+        "end_s": 0.3421391000156291,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 14,
+        "worker": "process-1",
+        "pid": 43764,
+        "start_s": 0.3429498999903444,
+        "end_s": 0.3430579999985639,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 15,
+        "worker": "process-1",
+        "pid": 43764,
+        "start_s": 0.3438754999951925,
+        "end_s": 0.3439879000070505,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 16,
+        "worker": "process-1",
+        "pid": 43764,
+        "start_s": 0.3449480000126641,
+        "end_s": 0.34508860000642017,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 17,
+        "worker": "process-1",
+        "pid": 43764,
+        "start_s": 0.3465180000057444,
+        "end_s": 0.34662500000558794,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 18,
+        "worker": "process-2",
+        "pid": 39304,
+        "start_s": 0.3483194000145886,
+        "end_s": 0.34845980000682175,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 19,
+        "worker": "process-1",
+        "pid": 43764,
+        "start_s": 0.34855150000657886,
+        "end_s": 0.3486877999966964,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 20,
+        "worker": "process-1",
+        "pid": 43764,
+        "start_s": 0.34993100000428967,
+        "end_s": 0.35007310000946745,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 21,
+        "worker": "process-2",
+        "pid": 39304,
+        "start_s": 0.3496286000008695,
+        "end_s": 0.34977420000359416,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 22,
+        "worker": "process-2",
+        "pid": 39304,
+        "start_s": 0.3510756000177935,
+        "end_s": 0.3511805000016466,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 23,
+        "worker": "process-1",
+        "pid": 43764,
+        "start_s": 0.3513114000088535,
+        "end_s": 0.35142009999253787,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 24,
+        "worker": "process-2",
+        "pid": 39304,
+        "start_s": 0.35221569999703206,
+        "end_s": 0.3523165000078734,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 25,
+        "worker": "process-1",
+        "pid": 43764,
+        "start_s": 0.3525965000153519,
+        "end_s": 0.3527030000113882,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 26,
+        "worker": "process-2",
+        "pid": 39304,
+        "start_s": 0.3532239999913145,
+        "end_s": 0.35331760000553913,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 27,
+        "worker": "process-1",
+        "pid": 43764,
+        "start_s": 0.3536309000046458,
+        "end_s": 0.3537561999983154,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 28,
+        "worker": "process-2",
+        "pid": 39304,
+        "start_s": 0.35505270000430755,
+        "end_s": 0.3551625999971293,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 29,
+        "worker": "process-4",
+        "pid": 43884,
+        "start_s": 0.3546447000117041,
+        "end_s": 0.3547664000070654,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 30,
+        "worker": "process-1",
+        "pid": 43764,
+        "start_s": 0.3552454000164289,
+        "end_s": 0.3553548000054434,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 31,
+        "worker": "process-4",
+        "pid": 43884,
+        "start_s": 0.35587550001218915,
+        "end_s": 0.3560122000053525,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 32,
+        "worker": "process-2",
+        "pid": 39304,
+        "start_s": 0.35671170000568964,
+        "end_s": 0.3568045000138227,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "policy": "guided",
+    "repeat": 1,
+    "elapsed_s": 0.4745626999938395,
+    "total_points": 1604800,
+    "inertia": 1302808.8970727946,
+    "workers": {
+      "process-1": {
+        "busy_s": 0.1301822999957949,
+        "tasks": 4,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 23944
+      },
+      "process-2": {
+        "busy_s": 0.1323917000554502,
+        "tasks": 4,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 18488
+      },
+      "process-3": {
+        "busy_s": 0.0026262000028509647,
+        "tasks": 21,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 34172
+      },
+      "process-4": {
+        "busy_s": 0.0004327000060584396,
+        "tasks": 3,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 35128
+      }
+    },
+    "timeline": [
+      {
+        "stage": 1,
+        "task": 1,
+        "worker": "process-1",
+        "pid": 23944,
+        "start_s": 0.25968079999438487,
+        "end_s": 0.29317320001428016,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 2,
+        "worker": "process-1",
+        "pid": 23944,
+        "start_s": 0.29318410000996664,
+        "end_s": 0.32420999999158084,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 3,
+        "worker": "process-1",
+        "pid": 23944,
+        "start_s": 0.32422050001332536,
+        "end_s": 0.35667360000661574,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 4,
+        "worker": "process-1",
+        "pid": 23944,
+        "start_s": 0.3566879999998491,
+        "end_s": 0.38989890000084415,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 5,
+        "worker": "process-2",
+        "pid": 18488,
+        "start_s": 0.265640199999325,
+        "end_s": 0.298578300018562,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 6,
+        "worker": "process-2",
+        "pid": 18488,
+        "start_s": 0.298588200006634,
+        "end_s": 0.33095490001142025,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 7,
+        "worker": "process-2",
+        "pid": 18488,
+        "start_s": 0.3309653000032995,
+        "end_s": 0.3649075000139419,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 8,
+        "worker": "process-2",
+        "pid": 18488,
+        "start_s": 0.36492079999879934,
+        "end_s": 0.39806550001958385,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 9,
+        "worker": "process-3",
+        "pid": 34172,
+        "start_s": 0.2711037000117358,
+        "end_s": 0.271368200017605,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 10,
+        "worker": "process-3",
+        "pid": 34172,
+        "start_s": 0.2713712000113446,
+        "end_s": 0.27147550001973286,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 11,
+        "worker": "process-3",
+        "pid": 34172,
+        "start_s": 0.2714773000043351,
+        "end_s": 0.2715567999985069,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 12,
+        "worker": "process-4",
+        "pid": 35128,
+        "start_s": 0.28910500000347383,
+        "end_s": 0.2893618000089191,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 13,
+        "worker": "process-4",
+        "pid": 35128,
+        "start_s": 0.28936460000113584,
+        "end_s": 0.28945899999234825,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 14,
+        "worker": "process-4",
+        "pid": 35128,
+        "start_s": 0.2894609000068158,
+        "end_s": 0.28954240001621656,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 15,
+        "worker": "process-3",
+        "pid": 34172,
+        "start_s": 0.27296210001804866,
+        "end_s": 0.27311619999818504,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 16,
+        "worker": "process-3",
+        "pid": 34172,
+        "start_s": 0.2731183000141755,
+        "end_s": 0.27326909999828786,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 17,
+        "worker": "process-3",
+        "pid": 34172,
+        "start_s": 0.2732737000042107,
+        "end_s": 0.27338570001302287,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 18,
+        "worker": "process-3",
+        "pid": 34172,
+        "start_s": 0.27479620001395233,
+        "end_s": 0.2749222000129521,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 19,
+        "worker": "process-3",
+        "pid": 34172,
+        "start_s": 0.27492399999755435,
+        "end_s": 0.27500890000374056,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 20,
+        "worker": "process-3",
+        "pid": 34172,
+        "start_s": 0.2758963000087533,
+        "end_s": 0.27600519999396056,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 21,
+        "worker": "process-3",
+        "pid": 34172,
+        "start_s": 0.27600700000766665,
+        "end_s": 0.27608820001478307,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 22,
+        "worker": "process-3",
+        "pid": 34172,
+        "start_s": 0.27696499999728985,
+        "end_s": 0.2771143999998458,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 23,
+        "worker": "process-3",
+        "pid": 34172,
+        "start_s": 0.27711640001507476,
+        "end_s": 0.2771962000115309,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 24,
+        "worker": "process-3",
+        "pid": 34172,
+        "start_s": 0.2783404999936465,
+        "end_s": 0.2784661000187043,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 25,
+        "worker": "process-3",
+        "pid": 34172,
+        "start_s": 0.2784682000055909,
+        "end_s": 0.27854860000661574,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 26,
+        "worker": "process-3",
+        "pid": 34172,
+        "start_s": 0.2797407000034582,
+        "end_s": 0.27990500000305474,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 27,
+        "worker": "process-3",
+        "pid": 34172,
+        "start_s": 0.280909299995983,
+        "end_s": 0.2810417000146117,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 28,
+        "worker": "process-3",
+        "pid": 34172,
+        "start_s": 0.2818793000187725,
+        "end_s": 0.2819946999952663,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 29,
+        "worker": "process-3",
+        "pid": 34172,
+        "start_s": 0.28289740000036545,
+        "end_s": 0.2830119999998715,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 30,
+        "worker": "process-3",
+        "pid": 34172,
+        "start_s": 0.2838415000005625,
+        "end_s": 0.2839949000044726,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 31,
+        "worker": "process-3",
+        "pid": 34172,
+        "start_s": 0.2848183000169229,
+        "end_s": 0.2849257000198122,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 32,
+        "worker": "process-3",
+        "pid": 34172,
+        "start_s": 0.2857965000148397,
+        "end_s": 0.28593380001257174,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "policy": "guided",
+    "repeat": 2,
+    "elapsed_s": 0.4703542999923229,
+    "total_points": 1604800,
+    "inertia": 1302808.8970727946,
+    "workers": {
+      "process-1": {
+        "busy_s": 0.13175200004479848,
+        "tasks": 4,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 28608
+      },
+      "process-2": {
+        "busy_s": 0.12969280002289452,
+        "tasks": 4,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 40044
+      },
+      "process-3": {
+        "busy_s": 0.002516200009267777,
+        "tasks": 21,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 45928
+      },
+      "process-4": {
+        "busy_s": 0.0004443999787326902,
+        "tasks": 3,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 48716
+      }
+    },
+    "timeline": [
+      {
+        "stage": 1,
+        "task": 1,
+        "worker": "process-1",
+        "pid": 28608,
+        "start_s": 0.25813729999936186,
+        "end_s": 0.29220680001890287,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 2,
+        "worker": "process-1",
+        "pid": 28608,
+        "start_s": 0.29221730001154356,
+        "end_s": 0.32301710001775064,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 3,
+        "worker": "process-1",
+        "pid": 28608,
+        "start_s": 0.3230317000125069,
+        "end_s": 0.35578130002249964,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 4,
+        "worker": "process-1",
+        "pid": 28608,
+        "start_s": 0.3557942000043113,
+        "end_s": 0.38992730001336895,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 5,
+        "worker": "process-2",
+        "pid": 40044,
+        "start_s": 0.2656332000042312,
+        "end_s": 0.2993455000105314,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 6,
+        "worker": "process-2",
+        "pid": 40044,
+        "start_s": 0.2993572000123095,
+        "end_s": 0.32963210000889376,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 7,
+        "worker": "process-2",
+        "pid": 40044,
+        "start_s": 0.32964070001617074,
+        "end_s": 0.36279530002502725,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 8,
+        "worker": "process-2",
+        "pid": 40044,
+        "start_s": 0.3628055000153836,
+        "end_s": 0.3953565000265371,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 9,
+        "worker": "process-3",
+        "pid": 45928,
+        "start_s": 0.27291860000696033,
+        "end_s": 0.27320620001410134,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 10,
+        "worker": "process-3",
+        "pid": 45928,
+        "start_s": 0.273209200007841,
+        "end_s": 0.27330900001106784,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 11,
+        "worker": "process-3",
+        "pid": 45928,
+        "start_s": 0.2733109000255354,
+        "end_s": 0.2733911000250373,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 12,
+        "worker": "process-4",
+        "pid": 48716,
+        "start_s": 0.2901586000225507,
+        "end_s": 0.29042350000236183,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 13,
+        "worker": "process-4",
+        "pid": 48716,
+        "start_s": 0.2904261000221595,
+        "end_s": 0.29052030001184903,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 14,
+        "worker": "process-4",
+        "pid": 48716,
+        "start_s": 0.2905222999979742,
+        "end_s": 0.2906076000072062,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 15,
+        "worker": "process-3",
+        "pid": 45928,
+        "start_s": 0.27458860000479035,
+        "end_s": 0.2747275000147056,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 16,
+        "worker": "process-3",
+        "pid": 45928,
+        "start_s": 0.27472929999930784,
+        "end_s": 0.2748085000202991,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 17,
+        "worker": "process-3",
+        "pid": 45928,
+        "start_s": 0.27481030000490136,
+        "end_s": 0.27488560002529994,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 18,
+        "worker": "process-3",
+        "pid": 45928,
+        "start_s": 0.2758128000132274,
+        "end_s": 0.27593410000554286,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 19,
+        "worker": "process-3",
+        "pid": 45928,
+        "start_s": 0.2759360000200104,
+        "end_s": 0.2760128000227269,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 20,
+        "worker": "process-3",
+        "pid": 45928,
+        "start_s": 0.27685250001377426,
+        "end_s": 0.2769613999989815,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 21,
+        "worker": "process-3",
+        "pid": 45928,
+        "start_s": 0.2769634000142105,
+        "end_s": 0.27704430001904257,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 22,
+        "worker": "process-3",
+        "pid": 45928,
+        "start_s": 0.277828500024043,
+        "end_s": 0.27798949999851175,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 23,
+        "worker": "process-3",
+        "pid": 45928,
+        "start_s": 0.277992000017548,
+        "end_s": 0.2780829000112135,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 24,
+        "worker": "process-3",
+        "pid": 45928,
+        "start_s": 0.27922270001727156,
+        "end_s": 0.2793692000268493,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 25,
+        "worker": "process-3",
+        "pid": 45928,
+        "start_s": 0.27937160001602024,
+        "end_s": 0.27947190002305433,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 26,
+        "worker": "process-3",
+        "pid": 45928,
+        "start_s": 0.280664500023704,
+        "end_s": 0.2807755000249017,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 27,
+        "worker": "process-3",
+        "pid": 45928,
+        "start_s": 0.2818151000246871,
+        "end_s": 0.2819147999980487,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 28,
+        "worker": "process-3",
+        "pid": 45928,
+        "start_s": 0.28291800001170486,
+        "end_s": 0.2830343000241555,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 29,
+        "worker": "process-3",
+        "pid": 45928,
+        "start_s": 0.28402610000921413,
+        "end_s": 0.2841435000009369,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 30,
+        "worker": "process-3",
+        "pid": 45928,
+        "start_s": 0.2851016000204254,
+        "end_s": 0.285264800011646,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 31,
+        "worker": "process-3",
+        "pid": 45928,
+        "start_s": 0.2862374000251293,
+        "end_s": 0.28638210002100095,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 32,
+        "worker": "process-3",
+        "pid": 45928,
+        "start_s": 0.28712890000315383,
+        "end_s": 0.2872452000156045,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "policy": "guided",
+    "repeat": 3,
+    "elapsed_s": 0.4702891999913845,
+    "total_points": 1604800,
+    "inertia": 1302808.8970727946,
+    "workers": {
+      "process-1": {
+        "busy_s": 0.12649369999417104,
+        "tasks": 4,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 34884
+      },
+      "process-2": {
+        "busy_s": 0.1253416999534238,
+        "tasks": 4,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 13392
+      },
+      "process-3": {
+        "busy_s": 0.0025766000035218894,
+        "tasks": 21,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 2176
+      },
+      "process-4": {
+        "busy_s": 0.00043509999522939324,
+        "tasks": 3,
+        "failed_tasks": 0,
+        "status": "stopped",
+        "pid": 34628
+      }
+    },
+    "timeline": [
+      {
+        "stage": 1,
+        "task": 1,
+        "worker": "process-1",
+        "pid": 34884,
+        "start_s": 0.26264369999989867,
+        "end_s": 0.2953851000056602,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 2,
+        "worker": "process-1",
+        "pid": 34884,
+        "start_s": 0.2953970999806188,
+        "end_s": 0.3256311999866739,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 3,
+        "worker": "process-1",
+        "pid": 34884,
+        "start_s": 0.32564080000156537,
+        "end_s": 0.35628819998237304,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 4,
+        "worker": "process-1",
+        "pid": 34884,
+        "start_s": 0.35629599998355843,
+        "end_s": 0.38916679998510517,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 5,
+        "worker": "process-2",
+        "pid": 13392,
+        "start_s": 0.2683383999974467,
+        "end_s": 0.30150159998447634,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 6,
+        "worker": "process-2",
+        "pid": 13392,
+        "start_s": 0.30151210000622086,
+        "end_s": 0.33115620000171475,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 7,
+        "worker": "process-2",
+        "pid": 13392,
+        "start_s": 0.3311680000042543,
+        "end_s": 0.36162029998376966,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 8,
+        "worker": "process-2",
+        "pid": 13392,
+        "start_s": 0.3616305000032298,
+        "end_s": 0.3937125999946147,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 9,
+        "worker": "process-3",
+        "pid": 2176,
+        "start_s": 0.2672452999977395,
+        "end_s": 0.2675320999987889,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 10,
+        "worker": "process-3",
+        "pid": 2176,
+        "start_s": 0.2675353999948129,
+        "end_s": 0.2676408999832347,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 11,
+        "worker": "process-3",
+        "pid": 2176,
+        "start_s": 0.2676428999984637,
+        "end_s": 0.2677202000049874,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 12,
+        "worker": "process-4",
+        "pid": 34628,
+        "start_s": 0.2913809999881778,
+        "end_s": 0.2916403999843169,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 13,
+        "worker": "process-4",
+        "pid": 34628,
+        "start_s": 0.2916428000025917,
+        "end_s": 0.29173500000615604,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 14,
+        "worker": "process-4",
+        "pid": 34628,
+        "start_s": 0.2917369999922812,
+        "end_s": 0.2918204999878071,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 15,
+        "worker": "process-3",
+        "pid": 2176,
+        "start_s": 0.26889909998863004,
+        "end_s": 0.2690621999790892,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 16,
+        "worker": "process-3",
+        "pid": 2176,
+        "start_s": 0.2690650000004098,
+        "end_s": 0.2691678999981377,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 17,
+        "worker": "process-3",
+        "pid": 2176,
+        "start_s": 0.26916959998197854,
+        "end_s": 0.26924480000161566,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 18,
+        "worker": "process-3",
+        "pid": 2176,
+        "start_s": 0.27015349999419414,
+        "end_s": 0.2703038000036031,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 19,
+        "worker": "process-3",
+        "pid": 2176,
+        "start_s": 0.2703062999935355,
+        "end_s": 0.27041490000556223,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 20,
+        "worker": "process-3",
+        "pid": 2176,
+        "start_s": 0.27132289999281056,
+        "end_s": 0.27143490000162274,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 21,
+        "worker": "process-3",
+        "pid": 2176,
+        "start_s": 0.27143659998546354,
+        "end_s": 0.27152069998555817,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 22,
+        "worker": "process-3",
+        "pid": 2176,
+        "start_s": 0.272388499986846,
+        "end_s": 0.2725254999822937,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 23,
+        "worker": "process-3",
+        "pid": 2176,
+        "start_s": 0.2725274999975227,
+        "end_s": 0.27262279999558814,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 24,
+        "worker": "process-3",
+        "pid": 2176,
+        "start_s": 0.273535999993328,
+        "end_s": 0.2736713000049349,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 25,
+        "worker": "process-3",
+        "pid": 2176,
+        "start_s": 0.27367309998953715,
+        "end_s": 0.27375029999529943,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 26,
+        "worker": "process-3",
+        "pid": 2176,
+        "start_s": 0.27484100000583567,
+        "end_s": 0.2749757999845315,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 27,
+        "worker": "process-3",
+        "pid": 2176,
+        "start_s": 0.275844199990388,
+        "end_s": 0.27594009999302216,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 28,
+        "worker": "process-3",
+        "pid": 2176,
+        "start_s": 0.2767314999946393,
+        "end_s": 0.2768233999959193,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 29,
+        "worker": "process-3",
+        "pid": 2176,
+        "start_s": 0.27775219999602996,
+        "end_s": 0.2778921999852173,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 30,
+        "worker": "process-3",
+        "pid": 2176,
+        "start_s": 0.27873180000460707,
+        "end_s": 0.27887660000124015,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 31,
+        "worker": "process-3",
+        "pid": 2176,
+        "start_s": 0.2796581999864429,
+        "end_s": 0.2797730999882333,
+        "retries": 0
+      },
+      {
+        "stage": 1,
+        "task": 32,
+        "worker": "process-3",
+        "pid": 2176,
+        "start_s": 0.280531800002791,
+        "end_s": 0.2806754999910481,
+        "retries": 0
+      }
+    ]
+  }
+]

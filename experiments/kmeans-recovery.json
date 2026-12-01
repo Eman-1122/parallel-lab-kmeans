@@ -1,0 +1,298 @@
+{
+  "config": {
+    "algorithm": "kmeans",
+    "mode": "distributed",
+    "scheduling": "static",
+    "size": 1000000,
+    "clusters": 7,
+    "workers": 2,
+    "chunk_size": 10000,
+    "seed": 42,
+    "max_iter": 15,
+    "repetitions": 1
+  },
+  "trials": [
+    {
+      "config": {
+        "algorithm": "kmeans",
+        "mode": "distributed",
+        "scheduling": "static",
+        "size": 1000000,
+        "clusters": 7,
+        "workers": 2,
+        "chunk_size": 10000,
+        "seed": 42,
+        "max_iter": 15,
+        "repetitions": 1
+      },
+      "reference": {
+        "started": "2026-11-30T03:27:28.868+00:00",
+        "status": "completed",
+        "elapsed_s": 4.059405500011053
+      },
+      "recovery": {
+        "started": "2026-11-30T03:27:32.935+00:00",
+        "status": "completed",
+        "elapsed_s": 3.9894070000154898
+      },
+      "task_counts": {
+        "completed_tasks": 1600,
+        "failed_tasks": 0,
+        "worker_failures": 1,
+        "interrupted_tasks": 50,
+        "recovered_tasks": 50
+      },
+      "events": [
+        {
+          "elapsed_s": 1.0853037999768276,
+          "type": "event",
+          "kind": "failure_requested",
+          "message": "Requested a worker restart during the K-Means iteration."
+        },
+        {
+          "elapsed_s": 1.1631873000005726,
+          "type": "event",
+          "message": "Simulating failure on Dask worker tcp://127.0.0.1:56011 with an assigned batch of 50 task(s).",
+          "kind": "failure_injected",
+          "worker": "tcp://127.0.0.1:56011",
+          "tasks": 50
+        },
+        {
+          "elapsed_s": 1.3262523000012152,
+          "type": "event",
+          "message": "Detected loss of Dask worker tcp://127.0.0.1:56011.",
+          "kind": "worker_lost",
+          "worker": "tcp://127.0.0.1:56011"
+        },
+        {
+          "elapsed_s": 1.3263214000035077,
+          "type": "event",
+          "message": "Queued 50 unfinished task(s) from tcp://127.0.0.1:56011 for rescheduling.",
+          "kind": "tasks_rescheduled",
+          "worker": "tcp://127.0.0.1:56011",
+          "tasks": 50
+        },
+        {
+          "elapsed_s": 1.4452851999958511,
+          "type": "event",
+          "message": "Recovered 50 task(s) on Dask worker tcp://127.0.0.1:56012.",
+          "kind": "tasks_recovered",
+          "worker": "tcp://127.0.0.1:56012",
+          "tasks": 50
+        },
+        {
+          "elapsed_s": 2.1445073999930173,
+          "type": "event",
+          "message": "The Dask nanny restored a worker to replace tcp://127.0.0.1:56011.",
+          "kind": "worker_restarted",
+          "worker": "tcp://127.0.0.1:56011",
+          "replacement": "tcp://127.0.0.1:49987"
+        }
+      ],
+      "results_match": true,
+      "result_sha256": "9c25a4d104b7c6631c90248ce87555e6688df682813986c74e128ed5ab314ed4",
+      "result": {
+        "points": 1000000,
+        "iterations": 15,
+        "inertia": 3494045.898795837,
+        "cluster_sizes": [
+          66851,
+          66811,
+          200281,
+          66440,
+          200228,
+          199473,
+          199916
+        ]
+      }
+    },
+    {
+      "config": {
+        "algorithm": "kmeans",
+        "mode": "distributed",
+        "scheduling": "static",
+        "size": 1000000,
+        "clusters": 7,
+        "workers": 2,
+        "chunk_size": 10000,
+        "seed": 42,
+        "max_iter": 15,
+        "repetitions": 1
+      },
+      "reference": {
+        "started": "2026-11-30T03:27:36.938+00:00",
+        "status": "completed",
+        "elapsed_s": 3.5617136000073515
+      },
+      "recovery": {
+        "started": "2026-11-30T03:27:40.513+00:00",
+        "status": "completed",
+        "elapsed_s": 4.050193100003526
+      },
+      "task_counts": {
+        "completed_tasks": 1600,
+        "failed_tasks": 0,
+        "worker_failures": 1,
+        "interrupted_tasks": 50,
+        "recovered_tasks": 50
+      },
+      "events": [
+        {
+          "elapsed_s": 1.1365639000141528,
+          "type": "event",
+          "kind": "failure_requested",
+          "message": "Requested a worker restart during the K-Means iteration."
+        },
+        {
+          "elapsed_s": 1.2607505000196397,
+          "type": "event",
+          "message": "Simulating failure on Dask worker tcp://127.0.0.1:50513 with an assigned batch of 50 task(s).",
+          "kind": "failure_injected",
+          "worker": "tcp://127.0.0.1:50513",
+          "tasks": 50
+        },
+        {
+          "elapsed_s": 1.3821926999953575,
+          "type": "event",
+          "message": "Detected loss of Dask worker tcp://127.0.0.1:50513.",
+          "kind": "worker_lost",
+          "worker": "tcp://127.0.0.1:50513"
+        },
+        {
+          "elapsed_s": 1.3822641000151634,
+          "type": "event",
+          "message": "Queued 50 unfinished task(s) from tcp://127.0.0.1:50513 for rescheduling.",
+          "kind": "tasks_rescheduled",
+          "worker": "tcp://127.0.0.1:50513",
+          "tasks": 50
+        },
+        {
+          "elapsed_s": 1.5300837999966461,
+          "type": "event",
+          "message": "Recovered 50 task(s) on Dask worker tcp://127.0.0.1:50514.",
+          "kind": "tasks_recovered",
+          "worker": "tcp://127.0.0.1:50514",
+          "tasks": 50
+        },
+        {
+          "elapsed_s": 2.203724000020884,
+          "type": "event",
+          "message": "The Dask nanny restored a worker to replace tcp://127.0.0.1:50513.",
+          "kind": "worker_restarted",
+          "worker": "tcp://127.0.0.1:50513",
+          "replacement": "tcp://127.0.0.1:50534"
+        }
+      ],
+      "results_match": true,
+      "result_sha256": "9c25a4d104b7c6631c90248ce87555e6688df682813986c74e128ed5ab314ed4",
+      "result": {
+        "points": 1000000,
+        "iterations": 15,
+        "inertia": 3494045.898795837,
+        "cluster_sizes": [
+          66851,
+          66811,
+          200281,
+          66440,
+          200228,
+          199473,
+          199916
+        ]
+      }
+    },
+    {
+      "config": {
+        "algorithm": "kmeans",
+        "mode": "distributed",
+        "scheduling": "static",
+        "size": 1000000,
+        "clusters": 7,
+        "workers": 2,
+        "chunk_size": 10000,
+        "seed": 42,
+        "max_iter": 15,
+        "repetitions": 1
+      },
+      "reference": {
+        "started": "2026-11-30T03:27:44.574+00:00",
+        "status": "completed",
+        "elapsed_s": 3.640051599999424
+      },
+      "recovery": {
+        "started": "2026-11-30T03:27:48.222+00:00",
+        "status": "completed",
+        "elapsed_s": 4.122327499993844
+      },
+      "task_counts": {
+        "completed_tasks": 1600,
+        "failed_tasks": 0,
+        "worker_failures": 1,
+        "interrupted_tasks": 50,
+        "recovered_tasks": 50
+      },
+      "events": [
+        {
+          "elapsed_s": 1.1554872000124305,
+          "type": "event",
+          "kind": "failure_requested",
+          "message": "Requested a worker restart during the K-Means iteration."
+        },
+        {
+          "elapsed_s": 1.2366783999896143,
+          "type": "event",
+          "message": "Simulating failure on Dask worker tcp://127.0.0.1:61915 with an assigned batch of 50 task(s).",
+          "kind": "failure_injected",
+          "worker": "tcp://127.0.0.1:61915",
+          "tasks": 50
+        },
+        {
+          "elapsed_s": 1.3625815999985207,
+          "type": "event",
+          "message": "Detected loss of Dask worker tcp://127.0.0.1:61915.",
+          "kind": "worker_lost",
+          "worker": "tcp://127.0.0.1:61915"
+        },
+        {
+          "elapsed_s": 1.3626453999895602,
+          "type": "event",
+          "message": "Queued 50 unfinished task(s) from tcp://127.0.0.1:61915 for rescheduling.",
+          "kind": "tasks_rescheduled",
+          "worker": "tcp://127.0.0.1:61915",
+          "tasks": 50
+        },
+        {
+          "elapsed_s": 1.499804299994139,
+          "type": "event",
+          "message": "Recovered 50 task(s) on Dask worker tcp://127.0.0.1:61916.",
+          "kind": "tasks_recovered",
+          "worker": "tcp://127.0.0.1:61916",
+          "tasks": 50
+        },
+        {
+          "elapsed_s": 2.2218987999949604,
+          "type": "event",
+          "message": "The Dask nanny restored a worker to replace tcp://127.0.0.1:61915.",
+          "kind": "worker_restarted",
+          "worker": "tcp://127.0.0.1:61915",
+          "replacement": "tcp://127.0.0.1:61934"
+        }
+      ],
+      "results_match": true,
+      "result_sha256": "9c25a4d104b7c6631c90248ce87555e6688df682813986c74e128ed5ab314ed4",
+      "result": {
+        "points": 1000000,
+        "iterations": 15,
+        "inertia": 3494045.898795837,
+        "cluster_sizes": [
+          66851,
+          66811,
+          200281,
+          66440,
+          200228,
+          199473,
+          199916
+        ]
+      }
+    }
+  ]
+}

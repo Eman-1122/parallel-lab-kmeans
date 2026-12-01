@@ -1,0 +1,7 @@
+numpy==2.5.5
+dask[distributed]==2026.11.0
+psutil==7.2.2
+matplotlib==3.11.2
+reportlab==5.1.2
+threadpoolctl==3.8.0
+scikit-learn==1.9.1
