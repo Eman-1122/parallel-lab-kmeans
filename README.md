@@ -18,7 +18,7 @@ py -3.14 -m venv .venv
 
 In **Configure & Run**, select 100,000 synthetic points or choose **Upload CSV or JSON / Use delivery locations**. Set K to 4, seed to 42, chunk size to 10,000 and repetitions to 3. Run each mode once with these settings. Choose two workers and Guided scheduling for both parallel modes. Leave the Dask address blank to use this PC.
 
-**Live Monitor** shows the current iteration, completed tasks and worker activity. After the runs finish, open **Results / My runs** to compare them. CSV and PDF exports are available in **Run history**.
+**Live Monitor** shows the current iteration, completed tasks, worker failures, recovered tasks, and worker activity. After the runs finish, open **Results / My runs** to compare them. **Export CSV…** and **Generate PDF…** (including embedded charts) are available in the **Results** top bar.
 
 ### Show the four charts
 
@@ -27,14 +27,14 @@ Under **Results / Recorded study**, choose synthetic data, K=4 and Guided schedu
 | To show | Select |
 | --- | --- |
 | Execution time by mode and the effect of chunk size | 100,000 points |
-| Speedup and efficiency at one, two and four workers | 1,000,000 points |
+| Speedup and efficiency at 1, 2, 4 and 8 workers | 1,000,000 points |
 | Which worker handled a particular chunk | **Worker timeline**, then a run and an iteration. Click a bar for the task details. |
 
 ### Restart a worker
 
-Choose local Dask and Static scheduling. Use one million synthetic points, K=7, seed 42, two workers, chunk size 10,000, 15 iterations and one repetition.
+Choose local Dask and Static scheduling. Use one million synthetic points, K=20, seed 42, two workers, chunk size 10,000, 15 iterations and one repetition.
 
-Let the first run finish. Start a second run with the same settings and click **Simulate worker failure** during an assignment stage. Follow the rescheduled chunks in **Live Monitor**. In **Run history**, check that both runs have the same final centers and inertia.
+Let the first run finish. Start a second run with the same settings and click **Simulate worker failure** during an assignment stage. Follow the rescheduled and recovered chunks in **Live Monitor**. In **Run history**, check that both runs have the same final centers and inertia.
 
 ## Data
 
@@ -62,7 +62,7 @@ Run these commands from the project root. The study runs each configuration thre
 
 The balance script compares the three policies on a single assignment stage with 32 unequal partitions. The recovery script runs three clean and interrupted pairs. Build the report from the bundled measurements with `.\.venv\Scripts\python.exe -m experiments.final_report`, or pass `--measurements experiments/my-study.jsonl` to use fresh timings. Add `--member "Name (student ID)"` once per team member to fill in the cover.
 
-Chart times are arithmetic means. Elapsed time covers input preparation, backend startup, clustering, and shutdown. CPU is machine-wide. Peak resident memory is sampled every 250 ms across the local application process tree. Driver submission and collection time includes serialization and scheduling. The Dask transfer metric tracks observed dependency transfers between workers. The worker timeline records each successful logical task’s stage, worker, process, chunk, start and finish times, and retry count. Local processes share a monotonic clock.
+Chart times are arithmetic means of three subprocess-isolated runs. Elapsed time covers input preparation, backend startup, dataset sharing/scattering, clustering, and shutdown. CPU is machine-wide. Peak resident memory is sampled every 100 ms across the local application process tree. Driver overhead sums dataset sharing, task submission, and result collection. The Dask communication metric tracks dataset scatter plus observed worker dependency transfers. The worker timeline records each successful logical task’s stage, worker, process, chunk, start and finish times, and retry count. Local processes share a monotonic clock.
 
 Run history is stored in `~/.parallel-lab/experiments.sqlite3`. Set `COMPUTE_LAB_HOME` to use another history directory. Bundled measurements and verification results are in `experiments/`.
 
