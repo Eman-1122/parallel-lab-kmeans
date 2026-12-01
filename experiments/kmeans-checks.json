@@ -3,7 +3,7 @@
     {
       "name": "Smallest dataset",
       "passed": true,
-      "detail": "N=1, K=1, workers=1, chunk=3. All modes agree exactly. Iterations: 1. Largest absolute center error versus scikit-learn 0.",
+      "detail": "N=1, K=1, workers=1, chunk=3. All 3 modes agree exactly (1 iter). Max center diff vs scikit-learn: 0.",
       "max_sklearn_center_error": 0.0,
       "iterations": 1,
       "cluster_sizes": [
@@ -13,7 +13,7 @@
     {
       "name": "Uneven final chunk",
       "passed": true,
-      "detail": "N=1,003, K=5, workers=2, chunk=64. All modes agree exactly. Iterations: 4. Largest absolute center error versus scikit-learn 4.4e-15.",
+      "detail": "N=1,003, K=5, workers=2, chunk=64. All 3 modes agree exactly (4 iter). Max center diff vs scikit-learn: 4.4e-15.",
       "max_sklearn_center_error": 4.440892098500626e-15,
       "iterations": 4,
       "cluster_sizes": [
@@ -27,7 +27,7 @@
     {
       "name": "One worker",
       "passed": true,
-      "detail": "N=127, K=4, workers=1, chunk=17. All modes agree exactly. Iterations: 3. Largest absolute center error versus scikit-learn 1.8e-15.",
+      "detail": "N=127, K=4, workers=1, chunk=17. All 3 modes agree exactly (3 iter). Max center diff vs scikit-learn: 1.8e-15.",
       "max_sklearn_center_error": 1.7763568394002505e-15,
       "iterations": 3,
       "cluster_sizes": [
@@ -40,7 +40,7 @@
     {
       "name": "More workers than chunks",
       "passed": true,
-      "detail": "N=17, K=3, workers=4, chunk=10. All modes agree exactly. Iterations: 3. Largest absolute center error versus scikit-learn 8.9e-16.",
+      "detail": "N=17, K=3, workers=4, chunk=10. All 3 modes agree exactly (3 iter). Max center diff vs scikit-learn: 8.9e-16.",
       "max_sklearn_center_error": 8.881784197001252e-16,
       "iterations": 3,
       "cluster_sizes": [
@@ -52,12 +52,31 @@
     {
       "name": "Largest generated input",
       "passed": true,
-      "detail": "1,000,000 points. Full centers, cluster counts, inertia and iteration count (23) identical in all nine runs."
+      "detail": "N=1,000,000, K=4. All 9 runs across 3 modes identical (23 iter, sum(counts)=1,000,000). Max center diff vs scikit-learn: 2.3e-13.",
+      "max_sklearn_center_error": 2.255973186038318e-13,
+      "iterations": 23,
+      "cluster_sizes": [
+        199474,
+        394710,
+        199968,
+        205848
+      ]
     },
     {
       "name": "Delivery upload",
       "passed": true,
-      "detail": "100,000 points. Full centers, cluster counts, inertia and iteration count (41) identical in all nine runs."
+      "detail": "N=100,000, K=7. All 9 runs across 3 modes identical (41 iter, sum(counts)=100,000). Max center diff vs scikit-learn: 1.4e-12.",
+      "max_sklearn_center_error": 1.3642420526593924e-12,
+      "iterations": 41,
+      "cluster_sizes": [
+        14336,
+        28613,
+        14044,
+        7305,
+        7233,
+        14167,
+        14302
+      ]
     }
   ]
 }

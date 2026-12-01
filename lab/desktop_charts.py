@@ -13,9 +13,9 @@ MODE_NAMES = {
     "distributed": "Distributed",
 }
 MODE_COLORS = {
-    "sequential": "#52668C",
-    "multiprocessing": "#007C72",
-    "distributed": "#B75D3D",
+    "sequential": "#2563EB",
+    "multiprocessing": "#0F766E",
+    "distributed": "#C2410C",
 }
 INK = "#142831"
 MUTED = "#40555F"
@@ -30,8 +30,30 @@ def worker_seconds(values):
     return values.get("task_time_s", values.get("busy_s", 0))
 
 
+def timeline_balance_summary(tasks):
+    if not tasks:
+        return ""
+    by_worker = defaultdict(float)
+    for task in tasks:
+        by_worker[task["worker"]] += max(0.0, task["end_s"] - task["start_s"])
+    totals = list(by_worker.values())
+    total_time = sum(totals)
+    if len(totals) <= 1 or total_time <= 0:
+        return f"1 worker · total compute {total_time * 1000:.2f} ms"
+    busiest = max(totals)
+    least = min(totals)
+    mean_busy = total_time / len(totals)
+    share = 100.0 * busiest / total_time
+    imbalance = busiest / mean_busy if mean_busy > 0 else 1.0
+    return (
+        f"{len(totals)} workers · busiest share {share:.1f}% · "
+        f"max/min {busiest * 1000:.2f} / {least * 1000:.2f} ms · "
+        f"load imbalance {imbalance:.2f}× (1.00× = ideal)"
+    )
+
+
 def create_figure():
-    return Figure(figsize=(10, 5.6), dpi=96, facecolor="white", layout="constrained")
+    return Figure(figsize=(10, 6.2), dpi=96, facecolor="white", layout="constrained")
 
 
 def _axis(axis, title, unit=None):
@@ -77,9 +99,17 @@ def draw_performance(figure, rows, chunk_size, workers):
     chunk_axis = figure.add_subplot(grid[1, :])
     keys, labels = _modes(rows)
     same_chunk = [row for row in rows if row["chunk_size"] == chunk_size]
+    fallback_seq = [row for row in rows if row["mode"] == "sequential"]
+    if not any(row["mode"] == "sequential" for row in same_chunk) and fallback_seq:
+        scaling_rows = same_chunk + fallback_seq
+    else:
+        scaling_rows = same_chunk
     same_workers = [row for row in rows if row["mode"] == "sequential" or row["workers"] == workers]
-    _draw_mode_time(mode_axis, [row for row in same_workers if row["chunk_size"] == chunk_size], keys, labels)
-    _draw_scaling(worker_axis, same_chunk, keys, labels)
+    mode_rows = [row for row in same_workers if row["chunk_size"] == chunk_size]
+    if not any(row["mode"] == "sequential" for row in mode_rows) and fallback_seq:
+        mode_rows = mode_rows + fallback_seq
+    _draw_mode_time(mode_axis, mode_rows, keys, labels)
+    _draw_scaling(worker_axis, scaling_rows, keys, labels)
     _draw_chunk_time(chunk_axis, same_workers, keys, labels)
 
 
@@ -136,6 +166,7 @@ def _draw_scaling(axis, rows, keys, labels):
                              "s--", linewidth=1.2, markersize=4, color=color)
 
     counts = sorted({count for measures in partitions.values() for count in measures})
+    axis.plot(counts, counts, linestyle=":", color="#94A3B8", linewidth=1.1, label="Ideal speedup")
     axis.set_xlim(counts[0] - 0.25, counts[-1] + 0.25)
     if len(counts) <= 8:
         axis.set_xticks(counts)
@@ -143,9 +174,9 @@ def _draw_scaling(axis, rows, keys, labels):
         axis.xaxis.set_major_locator(MaxNLocator(nbins=7, integer=True))
     axis.set_xlabel("Workers", fontsize=8, color=MUTED)
     axis.set_ylim(bottom=0)
-    efficiency_axis.set_ylim(bottom=0)
+    efficiency_axis.set_ylim(bottom=0, top=max(1.05, efficiency_axis.get_ylim()[1]))
     handles, _ = axis.get_legend_handles_labels()
-    handles.append(Line2D([], [], color=MUTED, marker="s", linestyle="--", label="Efficiency"))
+    handles.append(Line2D([], [], color=MUTED, marker="s", linestyle="--", label="Efficiency (%)"))
     axis.legend(handles=handles, loc="best", frameon=False, fontsize=7)
 
 

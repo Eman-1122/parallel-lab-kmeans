@@ -15,7 +15,8 @@ import psutil
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk
 
 from lab.desktop_charts import (
-    MODE_NAMES, create_figure, draw_performance, draw_timeline, timeline_task, worker_rows, worker_seconds,
+    MODE_NAMES, create_figure, draw_performance, draw_timeline,
+    timeline_balance_summary, timeline_task, worker_rows, worker_seconds,
 )
 from lab.experiment import DEFAULTS, Experiment, export_csv, export_pdf, load_history, load_study, workload_key
 
@@ -314,9 +315,11 @@ class LabApp:
         tree.delete(*tree.get_children())
         for index, record in enumerate(records):
             config = record.get("config", {})
+            mode = config.get("mode")
+            worker_count = 1 if mode == "sequential" else config.get("workers", "—")
             tree.insert("", "end", iid=str(record["id"]), tags=("stripe",) if index % 2 else (), values=(
                 _stamp(record), _dataset_name(record), config.get("clusters", "—"),
-                MODE_NAMES.get(config.get("mode"), "Unknown"), config.get("workers", "—"), config.get("chunk_size", "—"),
+                MODE_NAMES.get(mode, "Unknown"), worker_count, config.get("chunk_size", "—"),
                 _format(record.get("elapsed_s"), " s", 3), str(record.get("status", "Unknown")).capitalize(),
             ))
 
@@ -370,6 +373,7 @@ class LabApp:
             sequential = selected_mode == "sequential"
             workers.configure(textvariable=sequential_workers if sequential else self.vars["workers"])
             workers.state(["disabled"] if sequential else ["!disabled"])
+            scheduling.state(["disabled"] if sequential else ["!disabled"])
             if selected_mode == "distributed":
                 address.master.grid()
             else:
@@ -656,13 +660,14 @@ class LabApp:
         metrics, self.metric_values = self._metric_grid(self.sheet, (
             ("cpu", "Host CPU usage", "—"), ("ram", "Local process RAM", "—"), ("elapsed", "Elapsed time", "—"),
             ("workers", "Active workers", "—"), ("completed", "Completed tasks", "—"), ("failed", "Failed tasks", "—"),
-            ("task_time", "Mean task time", "—"), ("communication", "Worker transfers", "—"), ("worker_failures", "Worker failures", "—"),
+            ("worker_failures", "Worker failures", "—"), ("recovered", "Recovered tasks", "—"), ("communication", "Communication", "—"),
         ), 3)
         metrics.grid(row=2, column=0, sticky="ew", pady=(0, 12))
         workers = self._card(self.sheet)
         workers.grid(row=3, column=0, sticky="ew", pady=(0, 12))
         workers.columnconfigure(0, weight=1)
-        self._label(workers, "Worker activity", "Section.TLabel").grid(row=0, column=0, sticky="w")
+        self.worker_activity_title = self._label(workers, "Worker activity", "Section.TLabel")
+        self.worker_activity_title.grid(row=0, column=0, sticky="w")
         columns = (("worker", "Worker", 230), ("status", "Status", 120), ("done", "Completed", 90),
                    ("time", "Task time", 90))
         table, self.worker_table = self._table(workers, columns, 4, "none")
@@ -714,10 +719,14 @@ class LabApp:
             "workers": _format(self.metrics.get("active_workers"), decimals=0),
             "completed": _format(self.metrics.get("completed_tasks"), decimals=0),
             "failed": _format(self.metrics.get("failed_tasks"), decimals=0),
-            "task_time": _format(self.metrics.get("average_task_s"), " s", 3),
-            "communication": _format(self.metrics.get("communication_s"), " s", 3),
             "worker_failures": _format(self.metrics.get("worker_failures"), decimals=0),
+            "recovered": _format(self.metrics.get("recovered_tasks"), decimals=0),
+            "communication": _format(self.metrics.get("communication_s"), " s", 3),
         }
+        avg_task = self.metrics.get("average_task_s")
+        self.worker_activity_title.configure(
+            text=f"Worker activity  ·  mean task {avg_task * 1000:.3g} ms" if avg_task else "Worker activity"
+        )
         for key, label in self.metric_values.items():
             label.configure(text=values[key])
         observed = worker_rows(self.metrics)
@@ -792,11 +801,14 @@ class LabApp:
         source_box = ttk.Combobox(chooser, values=RUN_SOURCES, width=15, state="readonly", textvariable=self.results_source)
         source_box.grid(row=0, column=1, sticky="w")
         source_box.bind("<<ComboboxSelected>>", lambda _: self._refresh_results())
-        self.csv_button = self._button(chooser, "Export CSV…", lambda: self._export("csv"), primary=True)
+        self.csv_button = self._button(chooser, "Export CSV…", lambda: self._export("csv"))
         self.csv_button.grid(row=0, column=2, sticky="e", padx=(6, 0))
+        self.pdf_button = self._button(chooser, "Generate PDF…", lambda: self._export("pdf"), primary=True)
+        self.pdf_button.grid(row=0, column=3, sticky="e", padx=(6, 0))
 
         if not records:
             self.csv_button.state(["disabled"])
+            self.pdf_button.state(["disabled"])
             empty = self._card(self.sheet)
             empty.grid(row=2, column=0, sticky="ew")
             message = self.history_error or "Run an experiment to populate your results."
@@ -873,9 +885,11 @@ class LabApp:
                                  (self.chunk_selector, self._performance_chunk_changed),
                                  (self.worker_selector, self._render_performance)):
             widget.bind("<<ComboboxSelected>>", callback)
-        self.performance_fig, self.performance_canvas = self._figure(parent, 435)
+        self.performance_fig, self.performance_canvas = self._figure(parent, 540)
+        self.performance_toolbar = NavigationToolbar2Tk(self.performance_canvas, parent)
+        self.performance_toolbar.configure(background=SURFACE)
         self._label(parent, "Speedup is mean sequential time divided by mean parallel time. Efficiency is speedup divided by workers.",
-                    wraplength=465).pack(anchor="w", pady=(4, 0))
+                    wraplength=560).pack(anchor="w", pady=(4, 0))
         self._performance_workload_changed()
 
     @staticmethod
@@ -978,9 +992,11 @@ class LabApp:
                           keys.index(self.timeline_run_id))
         self.timeline_run_selector.bind("<<ComboboxSelected>>", self._timeline_run_changed)
         self.timeline_stage_selector.bind("<<ComboboxSelected>>", self._timeline_stage_changed)
-        self.timeline_note = self._label(parent, "", wraplength=470)
+        self.timeline_note = self._label(parent, "", wraplength=560)
         self.timeline_note.pack(anchor="w", pady=(0, 3))
-        self.timeline_selection = self._label(parent, "", "CardLabel.TLabel", wraplength=470)
+        self.timeline_balance = self._label(parent, "", "CardLabel.TLabel", wraplength=560)
+        self.timeline_balance.pack(anchor="w", pady=(0, 3))
+        self.timeline_selection = self._label(parent, "", wraplength=560)
         self.timeline_selection.pack(anchor="w", pady=(0, 3))
         self.timeline_fig, self.timeline_canvas = self._figure(parent, 345)
         self.timeline_toolbar = NavigationToolbar2Tk(self.timeline_canvas, parent)
@@ -991,7 +1007,8 @@ class LabApp:
     @staticmethod
     def _timeline_run_label(record):
         config = record["config"]
-        return (f"{MODE_NAMES[config['mode']]} · {_dataset_name(record)} · {config['workers']} worker(s)"
+        w_count = 1 if config["mode"] == "sequential" else config["workers"]
+        return (f"{MODE_NAMES[config['mode']]} · {_dataset_name(record)} · {w_count} worker(s)"
                 f" · {config['chunk_size']:,}/chunk · {config['scheduling']} · {str(record['id'])[-6:]}")
 
     def _timeline_run_changed(self, _=None):
@@ -1016,7 +1033,9 @@ class LabApp:
 
     def _timeline_stage_changed(self, _=None):
         stage = self.timeline_stages[self.timeline_stage_selector.current()]
-        self.timeline_axis, self.timeline_indexes = draw_timeline(self.timeline_fig, self.timeline_tasks[stage])
+        tasks = self.timeline_tasks[stage]
+        self.timeline_axis, self.timeline_indexes = draw_timeline(self.timeline_fig, tasks)
+        self.timeline_balance.configure(text=timeline_balance_summary(tasks))
         self.timeline_selection.configure(text="Select a bar to see its task number, worker and timing.")
         self.timeline_toolbar.update()
         self.timeline_canvas.draw_idle()
@@ -1051,8 +1070,7 @@ class LabApp:
         self.compare_button = self._button(actions, "Compare selected", self._compare_selected, primary=True)
         self.inspect_button = self._button(actions, "View details", lambda: self._inspect_selection(self.history_tree))
         self.timeline_button = self._button(actions, "View timeline", self._show_selected_timeline)
-        self.pdf_button = self._button(actions, "Generate PDF…", lambda: self._export("pdf"))
-        for button in (self.compare_button, self.inspect_button, self.timeline_button, self.pdf_button):
+        for button in (self.compare_button, self.inspect_button, self.timeline_button):
             button.pack(side="left", padx=(0, 6))
 
     def _history_controls(self):
@@ -1066,6 +1084,7 @@ class LabApp:
         self.timeline_button.state(["!disabled"] if show_timeline else ["disabled"])
         self.history_hint.configure(text=f"{len(chosen)} selected. Use Ctrl or Shift to select multiple runs. Exports include all runs if none are selected.")
         self.csv_button.configure(text=f"Export CSV ({len(chosen)})…" if chosen else "Export CSV…")
+        self.pdf_button.configure(text=f"Generate PDF ({len(chosen)})…" if chosen else "Generate PDF…")
         for button in (self.csv_button, self.pdf_button):
             button.state(["disabled"] if self.exporting else ["!disabled"])
 

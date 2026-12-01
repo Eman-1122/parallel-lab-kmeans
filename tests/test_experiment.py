@@ -28,7 +28,15 @@ class ExperimentTests(TestCase):
             run, = Experiment({"algorithm": "kmeans", "repetitions": 1, "clusters": 2, "data_path": str(path)},
                               lambda _: None).run()
             self.assertEqual(run["status"], "completed", run["error"])
+            self.assertEqual(run["config"]["workers"], 1)
             self.assertEqual(comparison_rows([run])[0]["size"], 3)
+
+    def test_sequential_normalizes_worker_count(self):
+        with tempfile.TemporaryDirectory() as home, patch.dict("os.environ", COMPUTE_LAB_HOME=home):
+            run, = Experiment({"algorithm": "kmeans", "mode": "sequential", "workers": 4,
+                               "repetitions": 1, "size": 50, "clusters": 2}, lambda _: None).run()
+            self.assertEqual(run["status"], "completed", run["error"])
+            self.assertEqual(run["config"]["workers"], 1)
 
     def test_history_and_exports_roundtrip(self):
         with tempfile.TemporaryDirectory() as home, patch.dict("os.environ", COMPUTE_LAB_HOME=home):

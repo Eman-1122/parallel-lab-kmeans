@@ -37,6 +37,16 @@ def fail_on_two(item, shared):
     return scale(item, shared)
 
 
+def slice_sum(array, bounds, shared):
+    first, last = bounds
+    return float(array[first:last].sum() * shared)
+
+
+def slow_slice_sum(array, bounds, shared):
+    time.sleep(0.15)
+    return slice_sum(array, bounds, shared)
+
+
 class RuntimeTests(unittest.TestCase):
     def test_ordered_maps_across_modes_and_schedulers(self):
         source = list(range(19))
@@ -153,6 +163,29 @@ class RuntimeTests(unittest.TestCase):
                 self.assertEqual(len(metrics["timeline"]), 4)
                 self.assertTrue(all(task["end_s"] >= task["start_s"] for task in metrics["timeline"]))
             self.assertEqual(len(cluster.scheduler_info["workers"]), 2)
+
+    def test_shared_array_across_modes_and_dask_recovery(self):
+        import numpy as np
+
+        data = np.arange(200, dtype=np.float64).reshape(100, 2)
+        ranges = [(i, min(i + 15, 100)) for i in range(0, 100, 15)]
+        expected = [float(data[a:b].sum() * 2.0) for a, b in ranges]
+        for mode in ("sequential", "multiprocessing", "distributed"):
+            with self.subTest(mode=mode):
+                with Runtime(mode, 2, "guided") as runtime:
+                    with runtime.share_array(data) as ref:
+                        self.assertEqual(runtime.map(slice_sum, ranges, shared=2.0, array=ref), expected)
+                        self.assertEqual(runtime.map(slice_sum, ranges, shared=2.0, array=ref), expected)
+        # Verify recovery while using a shared array under dynamic scheduling.
+        with Runtime("distributed", 2, "dynamic") as runtime:
+            with runtime.share_array(data) as ref:
+                self.assertTrue(runtime.simulate_failure())
+                result = runtime.map(slow_slice_sum, ranges, shared=2.0, array=ref)
+                self.assertEqual(result, expected)
+            metrics = runtime.metrics()
+            self.assertGreaterEqual(metrics["worker_failures"], 1)
+            self.assertGreater(metrics["recovered_tasks"], 0)
+            self.assertEqual(metrics["interrupted_tasks"], metrics["recovered_tasks"])
 
 
 if __name__ == "__main__":
