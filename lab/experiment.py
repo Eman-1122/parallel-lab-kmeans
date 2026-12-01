@@ -78,9 +78,11 @@ def _config(values):
     integers = ("size", "workers", "chunk_size", "seed", "repetitions", "clusters", "max_iter")
     for key in integers:
         value = int(str(cfg[key]).strip())
-        if value < (0 if key in ("seed", "edges") else 1):
+        if value < (0 if key == "seed" else 1):
             raise ValueError(f"Invalid value for {key.replace('_', ' ')}.")
         cfg[key] = value
+    if cfg["mode"] == "sequential":
+        cfg["workers"] = 1
     cfg["tolerance"] = float(cfg["tolerance"])
     if not math.isfinite(cfg["tolerance"]) or cfg["tolerance"] < 0:
         raise ValueError("Tolerance must be finite and nonnegative.")
@@ -145,13 +147,13 @@ class Experiment:
                         continue
                 usage = psutil.cpu_percent()
                 elapsed = time.perf_counter() - clock
-                if elapsed >= 0.20:
+                if elapsed >= 0.10:
                     cpu_samples.append(usage)
                 memory = total / 2**20
                 peak = max(peak, memory)
-                self.emit(dict(type="metrics", cpu_percent=usage if elapsed >= 0.20 else None, memory_mb=memory,
+                self.emit(dict(type="metrics", cpu_percent=usage if elapsed >= 0.10 else None, memory_mb=memory,
                                elapsed_s=elapsed))
-                if done.wait(0.25):
+                if done.wait(0.10):
                     break
 
         progress(0, f"Starting repetition {repetition} of {cfg['repetitions']}")
@@ -242,8 +244,9 @@ def export_csv(records, path):
         raise ValueError("Select experiments to export.")
     with open(path, "w", encoding="utf-8-sig", newline="") as out:
         columns = ["started", "status", "error", "iterations", "inertia", "completed_tasks",
-                   "failed_tasks", "dispatch_s", "result_collection_s", "communication_s",
-                   "task_time_s", "config", "result", "metrics"]
+                   "failed_tasks", "recovered_tasks", "scatter_s", "dispatch_s",
+                   "result_collection_s", "communication_s", "task_time_s",
+                   "config", "result", "metrics"]
         writer = csv.DictWriter(out, fieldnames=[*rows[0], *columns])
         writer.writeheader()
         for row, record in zip(rows, records):
@@ -252,8 +255,9 @@ def export_csv(records, path):
             writer.writerow({
                 **row, **{k: record[k] for k in ("started", "status", "error")},
                 **{k: result.get(k) for k in ("iterations", "inertia")},
-                **{k: metrics.get(k) for k in ("completed_tasks", "failed_tasks", "dispatch_s",
-                                               "result_collection_s", "communication_s", "task_time_s")},
+                **{k: metrics.get(k) for k in ("completed_tasks", "failed_tasks", "recovered_tasks",
+                                               "scatter_s", "dispatch_s", "result_collection_s",
+                                               "communication_s", "task_time_s")},
                 "config": json.dumps(record["config"]), "result": json.dumps(result),
                 "metrics": json.dumps(metrics),
             })

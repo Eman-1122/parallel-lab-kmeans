@@ -1,18 +1,22 @@
 """Ordered chunk execution and per-run worker accounting."""
 
 from collections import deque
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from concurrent.futures import CancelledError as FutureCancelledError, ProcessPoolExecutor, ThreadPoolExecutor
+from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
 from itertools import count, islice
+import atexit
 import logging
 import multiprocessing as mp
+from multiprocessing import shared_memory
 from operator import itemgetter
 import os
 import threading
 from time import monotonic, perf_counter, sleep, time
 from uuid import uuid4
 
+import numpy as np
 from threadpoolctl import threadpool_limits
 
 
@@ -26,7 +30,52 @@ _task_cancel = ContextVar("task_cancel", default=None)
 _process_cancel = None
 _process_stage = None
 _process_payload = None
+_process_array_key = None
+_process_shm = None
+_process_array = None
 _dask_cancel_poll = threading.local()
+
+
+def _close_process_shm():
+    global _process_array_key, _process_shm, _process_array
+    _process_array = None
+    _process_array_key = None
+    if _process_shm is not None:
+        try:
+            _process_shm.close()
+        except Exception:
+            pass
+        _process_shm = None
+
+
+atexit.register(_close_process_shm)
+
+
+def _attach_process_array(spec):
+    global _process_array_key, _process_shm, _process_array
+    if spec is None:
+        return None
+    if spec != _process_array_key:
+        _close_process_shm()
+        name, shape, dtype = spec
+        shm = shared_memory.SharedMemory(name=name, create=False)
+        _process_shm = shm
+        _process_array = np.ndarray(shape, dtype=np.dtype(dtype), buffer=shm.buf)
+        _process_array_key = spec
+    return _process_array
+
+
+def _noop():
+    return os.getpid()
+
+
+@dataclass
+class _SharedArrayRef:
+    key: str
+    array: np.ndarray
+    shm: shared_memory.SharedMemory | None = None
+    spec: tuple | None = None
+    future: object | None = None
 
 
 def check_task_cancel():
@@ -56,7 +105,7 @@ class _Batch:
         return self.stop - self.start
 
 
-def _execute_batch(fn, items, shared, is_cancelled, clock_origin, worker=None):
+def _execute_batch(fn, items, shared, is_cancelled, clock_origin, worker=None, array=None):
     token = _task_cancel.set(is_cancelled)
     result = _BatchResult([], [], os.getpid(), worker)
     try:
@@ -64,7 +113,8 @@ def _execute_batch(fn, items, shared, is_cancelled, clock_origin, worker=None):
             check_task_cancel()
             started = perf_counter()
             try:
-                result.values.append(fn(item, shared))
+                value = fn(item, shared) if array is None else fn(array, item, shared)
+                result.values.append(value)
             except RunCancelled:
                 raise
             except Exception as error:
@@ -87,24 +137,29 @@ def _process_batch(stage, payload, items, clock_origin):
     if stage != _process_stage:
         _process_stage = stage
         _process_payload = payload
-    fn, shared = _process_payload
+    fn, shared, array_spec = _process_payload
+    array = _attach_process_array(array_spec)
     with threadpool_limits(limits=1):
-        return _execute_batch(fn, items, shared, _process_cancel.is_set, clock_origin)
+        return _execute_batch(fn, items, shared, _process_cancel.is_set, clock_origin, array=array)
 
 
 def _identity(value):
     return value
 
 
-def _dask_batch(payload, items, cancel_name, clock_origin, external):
+def _dask_batch(payload, items, array, cancel_name, clock_origin, external):
     from distributed import Event, get_worker
 
     def is_cancelled():
         poll = _dask_cancel_poll
         now = monotonic()
-        if getattr(poll, "name", None) != cancel_name or now >= poll.next_check:
+        if getattr(poll, "name", None) != cancel_name:
             poll.name = cancel_name
-            poll.cancelled = Event(cancel_name).is_set()
+            poll.event = Event(cancel_name)
+            poll.cancelled = poll.event.is_set()
+            poll.next_check = now + 0.1
+        elif now >= poll.next_check:
+            poll.cancelled = poll.event.is_set()
             poll.next_check = now + 0.1
         return poll.cancelled
 
@@ -113,7 +168,9 @@ def _dask_batch(payload, items, cancel_name, clock_origin, external):
         # Translate the driver's epoch origin to this worker's performance counter.
         clock_origin += perf_counter() - time()
     with threadpool_limits(limits=1):
-        return _execute_batch(fn, items, shared, is_cancelled, clock_origin, get_worker().address)
+        return _execute_batch(
+            fn, items, shared, is_cancelled, clock_origin, get_worker().address, array=array
+        )
 
 
 class Runtime:
@@ -163,6 +220,9 @@ class Runtime:
         self._run_keys = count()
         self._next_emit = 0.0
         self._next_worker_poll = 0.0
+        self._dask_stream_start = None
+        self._transfers_collected = False
+        self._shared_arrays = []
         self._summary = {
             "completed_tasks": 0,
             "failed_tasks": 0,
@@ -174,8 +234,10 @@ class Runtime:
             "startup_s": 0.0,
             "task_time_s": 0.0,
             "max_task_s": 0.0,
+            "scatter_s": 0.0,
             "dispatch_s": 0.0,
             "result_collection_s": 0.0,
+            "worker_transfer_s": 0.0 if mode == "distributed" else None,
             "communication_s": 0.0 if mode == "distributed" else None,
         }
 
@@ -202,6 +264,11 @@ class Runtime:
                     )
                     for worker in self._participants
                 }
+                warmups = [pool.submit(_noop) for pool in self._pools.values()]
+                for future in warmups:
+                    self.check_cancel()
+                    future.result()
+                self._update_workers(self._participants)
             else:
                 self._start_dask()
             self.check_cancel()
@@ -244,6 +311,7 @@ class Runtime:
                 raise TimeoutError(f"Only {len(self._participants)} of {self.worker_count} "
                                    "requested Dask workers connected within 20 seconds")
             sleep(0.1)
+        self._dask_stream_start = time()
         self._client.get_task_stream()
 
     def close(self):
@@ -265,10 +333,17 @@ class Runtime:
             for pool in self._pools.values():
                 pool.shutdown(wait=True, cancel_futures=True)
             self._pools.clear()
+            for ref in self._shared_arrays:
+                self._release_array_ref(ref)
+            self._shared_arrays.clear()
             if self._client is not None:
+                self._collect_transfers()
                 self._client.close()
                 self._client = None
         finally:
+            for ref in self._shared_arrays:
+                self._release_array_ref(ref)
+            self._shared_arrays.clear()
             try:
                 if self._cluster is not None:
                     self._cluster.close()
@@ -277,6 +352,77 @@ class Runtime:
                 self._update_workers([], stopped=True)
                 self._stopped = perf_counter()
         self._emit_metrics(force=True)
+
+    @staticmethod
+    def _release_array_ref(ref):
+        if ref.future is not None:
+            try:
+                ref.future.release()
+            except Exception:
+                pass
+            ref.future = None
+        if ref.shm is not None:
+            try:
+                ref.shm.close()
+            except Exception:
+                pass
+            try:
+                ref.shm.unlink()
+            except Exception:
+                pass
+            ref.shm = None
+
+    def _scatter_dask_array(self, ref):
+        if not self._participants:
+            return
+        started = perf_counter()
+        if ref.future is not None:
+            try:
+                ref.future.release()
+            except Exception:
+                pass
+        ref.future = self._client.scatter(
+            ref.array, workers=list(self._participants), broadcast=True
+        )
+        elapsed = perf_counter() - started
+        with self._lock:
+            self._summary["scatter_s"] += elapsed
+            if self._summary["communication_s"] is not None:
+                self._summary["communication_s"] += elapsed
+
+    @contextmanager
+    def share_array(self, array):
+        """Make a read-only NumPy array available to all workers once per run."""
+        if not self._active:
+            raise RuntimeError("Use Runtime as a context manager before sharing arrays")
+        contiguous = np.ascontiguousarray(array)
+        ref = _SharedArrayRef(key=f"{self._prefix}arr-{next(self._run_keys)}", array=contiguous)
+        if self.mode == "multiprocessing":
+            started = perf_counter()
+            shm = shared_memory.SharedMemory(create=True, size=max(1, contiguous.nbytes))
+            view = np.ndarray(contiguous.shape, dtype=contiguous.dtype, buffer=shm.buf)
+            view[:] = contiguous
+            ref.shm = shm
+            ref.spec = (shm.name, contiguous.shape, contiguous.dtype.str)
+            with self._lock:
+                self._summary["scatter_s"] += perf_counter() - started
+        elif self.mode == "distributed":
+            self._scatter_dask_array(ref)
+        self._shared_arrays.append(ref)
+        try:
+            yield ref
+        finally:
+            if self.mode == "distributed":
+                if ref.future is not None:
+                    try:
+                        ref.future.release()
+                    except Exception:
+                        pass
+                    ref.future = None
+                if ref in self._shared_arrays:
+                    self._shared_arrays.remove(ref)
+            # For multiprocessing, defer shm unlink until Runtime.close() shuts down worker pools
+            # so active child handles on Windows remain valid until exit.
 
     def check_cancel(self):
         if self._cancel.is_set():
@@ -320,12 +466,14 @@ class Runtime:
         result["elapsed_s"] = end - self._started if self._started is not None else 0.0
         finished = result["completed_tasks"] + result["failed_tasks"]
         result["average_task_s"] = result["task_time_s"] / finished if finished else 0.0
-        result["overhead_s"] = result["dispatch_s"] + result["result_collection_s"]
+        result["overhead_s"] = (
+            result["scatter_s"] + result["dispatch_s"] + result["result_collection_s"]
+        )
         result["communication_measurement"] = (
-            "Dask task-stream worker dependency transfers, excluding client traffic"
+            "Dataset scatter to workers plus Dask task-stream worker dependency transfers"
             if self.mode == "distributed" else None
         )
-        result["overhead_measurement"] = "Driver time in task submission and result collection"
+        result["overhead_measurement"] = "Driver time in dataset sharing, task submission, and result collection"
         return result
 
     def _emit_metrics(self, *, force=False):
@@ -376,24 +524,34 @@ class Runtime:
         if not requested or not jobs:
             return
         processing = self._client.processing()
+        target = None
         for worker, (future, batch) in jobs.items():
             if future.key in processing.get(worker, ()):
-                self._event(
-                    f"Simulating failure on Dask worker {worker} with an assigned batch "
-                    f"of {batch.size} task(s).",
-                    kind="failure_injected",
-                    worker=worker,
-                    tasks=batch.size,
-                )
-                with self._lock:
-                    self._fault_requested = False
-                if self._restart_pool is None:
-                    self._restart_pool = ThreadPoolExecutor(max_workers=1)
-                self._restart_worker = worker, self._dask_worker_names.get(worker)
-                self._restart = self._restart_pool.submit(
-                    self._client.restart_workers, [worker], timeout=12, raise_for_error=False
-                )
-                return
+                target = (worker, batch)
+                break
+        if target is None:
+            for worker, (future, batch) in jobs.items():
+                if not future.done():
+                    target = (worker, batch)
+                    break
+        if target is None:
+            return
+        worker, batch = target
+        self._event(
+            f"Simulating failure on Dask worker {worker} with an assigned batch "
+            f"of {batch.size} task(s).",
+            kind="failure_injected",
+            worker=worker,
+            tasks=batch.size,
+        )
+        with self._lock:
+            self._fault_requested = False
+        if self._restart_pool is None:
+            self._restart_pool = ThreadPoolExecutor(max_workers=1)
+        self._restart_worker = worker, self._dask_worker_names.get(worker)
+        self._restart = self._restart_pool.submit(
+            self._client.restart_workers, [worker], timeout=12, raise_for_error=False
+        )
 
     def _observe_restart(self):
         if self._restart is None or not self._restart.done():
@@ -467,15 +625,23 @@ class Runtime:
         if outcome.error is not None:
             raise outcome.error
 
-    def _submit(self, worker, batch, sequence, payload, initialized):
+    @staticmethod
+    def _is_worker_loss_error(error):
+        name = type(error).__name__
+        return isinstance(error, (FutureCancelledError, TimeoutError, ConnectionError)) or name in {
+            "KilledWorker", "CommClosedError", "CancelledError",
+        }
+
+    def _submit(self, worker, batch, sequence, payload, initialized, array_ref=None):
         chunk = sequence[batch.start:batch.stop]
         started = perf_counter()
         try:
             if self.mode == "multiprocessing":
+                mp_payload = (payload[0], payload[1], array_ref.spec if array_ref is not None else None)
                 future = self._pools[worker].submit(
                     _process_batch,
                     self._stage,
-                    payload if worker not in initialized else None,
+                    mp_payload if worker not in initialized else None,
                     chunk,
                     self._timeline_origin,
                 )
@@ -486,6 +652,7 @@ class Runtime:
                 _dask_batch,
                 payload,
                 chunk,
+                array_ref.future if array_ref is not None else None,
                 self._prefix + "cancel",
                 self._timeline_origin,
                 not self._timeline_clock_aligned,
@@ -520,16 +687,40 @@ class Runtime:
             with self._lock:
                 self._summary["result_collection_s"] += perf_counter() - started
 
-    def _parallel_map(self, fn, sequence, shared, results):
+    def _requeue_batch(self, worker, future, batch, jobs, retry):
+        del jobs[worker]
+        future.release()
+        with self._lock:
+            self._summary["interrupted_tasks"] += batch.size
+        if batch.retries == 3:
+            with self._lock:
+                self._workers[worker]["failed_tasks"] += batch.size
+                self._summary["failed_tasks"] += batch.size
+            self._event(
+                f"Recovery attempts exhausted for {batch.size} task(s) from {worker}.",
+                kind="recovery_exhausted",
+                worker=worker,
+                tasks=batch.size,
+            )
+            raise RuntimeError("Dask batch lost after three rescheduling attempts")
+        batch.retries += 1
+        retry.append(batch)
+        self._event(
+            f"Queued {batch.size} unfinished task(s) from {worker} for rescheduling.",
+            kind="tasks_rescheduled",
+            worker=worker,
+            tasks=batch.size,
+        )
+
+    def _parallel_map(self, fn, sequence, shared, results, array_ref=None):
         distributed = self.mode == "distributed"
         payload = (fn, shared)
-        if distributed:
-            from distributed import get_task_stream
-            stream = get_task_stream(client=self._client)
-            stream.__enter__()
+        stage_payload = payload
+        use_remote_payload = distributed and array_ref is None and shared is not None and getattr(shared, "nbytes", 0) > 65_536
+        if use_remote_payload:
             started = perf_counter()
             payload = self._client.submit(
-                _identity, payload, key=self._prefix + f"stage-{self._stage}"
+                _identity, stage_payload, key=self._prefix + f"stage-{self._stage}"
             )
             with self._lock:
                 self._summary["dispatch_s"] += perf_counter() - started
@@ -542,7 +733,7 @@ class Runtime:
         missing_since = None
 
         def launch(worker, batch):
-            future = self._submit(worker, batch, sequence, payload, initialized)
+            future = self._submit(worker, batch, sequence, payload, initialized, array_ref)
             future.add_done_callback(lambda _: wake.set())
             jobs[worker] = future, batch
 
@@ -556,6 +747,16 @@ class Runtime:
                 progressed = False
                 for worker, (future, batch) in list(jobs.items()):
                     if future.done():
+                        if distributed and future.status in {"error", "cancelled", "lost"}:
+                            self._poll_dask_workers(force=True)
+                            try:
+                                error = future.exception(timeout=0.1)
+                            except Exception as exc:
+                                error = exc
+                            if worker not in self._available or self._is_worker_loss_error(error):
+                                self._requeue_batch(worker, future, batch, jobs, retry)
+                                progressed = True
+                                continue
                         outcome = self._result(future, batch, worker)
                         if outcome is not None:
                             del jobs[worker]
@@ -565,30 +766,22 @@ class Runtime:
                             progressed = True
                             continue
                     if distributed and worker not in self._available:
-                        del jobs[worker]
-                        future.release()
-                        with self._lock:
-                            self._summary["interrupted_tasks"] += batch.size
-                        if batch.retries == 3:
-                            with self._lock:
-                                self._workers[worker]["failed_tasks"] += batch.size
-                                self._summary["failed_tasks"] += batch.size
-                            self._event(
-                                f"Recovery attempts exhausted for {batch.size} task(s) from {worker}.",
-                                kind="recovery_exhausted",
-                                worker=worker,
-                                tasks=batch.size,
-                            )
-                            raise RuntimeError("Dask batch lost after three rescheduling attempts")
-                        batch.retries += 1
-                        retry.append(batch)
-                        self._event(
-                            f"Queued {batch.size} unfinished task(s) from {worker} for rescheduling.",
-                            kind="tasks_rescheduled",
-                            worker=worker,
-                            tasks=batch.size,
-                        )
+                        self._requeue_batch(worker, future, batch, jobs, retry)
                         progressed = True
+
+                if distributed and self._participants:
+                    if use_remote_payload and payload.status in {"cancelled", "lost", "error"}:
+                        payload.release()
+                        payload = self._client.submit(
+                            _identity,
+                            stage_payload,
+                            key=self._prefix + f"stage-{self._stage}-{next(self._run_keys)}",
+                        )
+                    if array_ref is not None and (
+                        array_ref.future is None
+                        or array_ref.future.status in {"cancelled", "lost", "error"}
+                    ):
+                        self._scatter_dask_array(array_ref)
 
                 slots = [worker for worker in self._participants if worker not in jobs]
                 for index, worker in enumerate(slots):
@@ -626,21 +819,21 @@ class Runtime:
             if distributed:
                 for future, _ in jobs.values():
                     future.release()
-                payload.release()
-                self._collect_transfers(stream)
+                if use_remote_payload:
+                    payload.release()
             else:
                 for future, _ in jobs.values():
                     future.cancel()
 
-    def _collect_transfers(self, stream):
-        if self._cancel_signalled:
+    def _collect_transfers(self):
+        if self._cancel_signalled or self._transfers_collected or self._client is None:
             return
+        self._transfers_collected = True
         try:
-            stream.__exit__(None, None, None)
-            events = stream.data
+            events = self._client.get_task_stream(start=self._dask_stream_start)
         except Exception:
             with self._lock:
-                self._summary["communication_s"] = None
+                self._summary["worker_transfer_s"] = None
             return
         elapsed = sum(
             phase["stop"] - phase["start"]
@@ -650,11 +843,13 @@ class Runtime:
             if phase["action"] == "transfer"
         )
         with self._lock:
+            if self._summary["worker_transfer_s"] is not None:
+                self._summary["worker_transfer_s"] += elapsed
             if self._summary["communication_s"] is not None:
                 self._summary["communication_s"] += elapsed
 
-    def map(self, fn, items, *, shared=None):
-        """Apply fn(item, shared) to each item, preserving input order."""
+    def map(self, fn, items, *, shared=None, array=None):
+        """Apply fn(item, shared) or fn(array, item, shared) to each item in order."""
         if not self._active:
             raise RuntimeError("Use Runtime as a context manager before mapping")
         self.check_cancel()
@@ -667,18 +862,24 @@ class Runtime:
         if sequence:
             if self.mode == "sequential":
                 self._set_busy(("main",))
+                local_array = array.array if isinstance(array, _SharedArrayRef) else array
                 try:
                     with threadpool_limits(limits=1):
                         for index, item in enumerate(sequence):
                             self.check_cancel()
                             outcome = _execute_batch(
-                                fn, (item,), shared, self._cancel.is_set, self._timeline_origin
+                                fn,
+                                (item,),
+                                shared,
+                                self._cancel.is_set,
+                                self._timeline_origin,
+                                array=local_array,
                             )
                             self._record("main", _Batch(index, index + 1), outcome, results)
                             self._emit_metrics()
                 finally:
                     self._set_busy(())
             else:
-                self._parallel_map(fn, sequence, shared, results)
+                self._parallel_map(fn, sequence, shared, results, array_ref=array)
         self._emit_metrics(force=True)
         return results

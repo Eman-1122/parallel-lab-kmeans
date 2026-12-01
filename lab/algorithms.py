@@ -114,6 +114,11 @@ def _assign_points(points, centers):
         return counts, sums, float(nearest.sum())
 
 
+def _assign_slice(points, bounds, centers):
+    first, last = bounds
+    return _assign_points(points[first:last], centers)
+
+
 def _kmeans(config, path, seed, chunk_size, rt, progress):
     if path:
         points = _load_points(path, rt.check_cancel)
@@ -130,28 +135,49 @@ def _kmeans(config, path, seed, chunk_size, rt, progress):
 
     generator = np.random.default_rng(seed)
     centers = points[generator.choice(len(points), count, replace=False)].copy()
-    chunks = [points[first:last] for first, last in _ranges(len(points), chunk_size)]
+    ranges = _ranges(len(points), chunk_size)
+    use_shared = hasattr(rt, "share_array")
+    chunks = None if use_shared else [points[first:last] for first, last in ranges]
     converged = False
-    for iteration in range(1, max_iterations + 1):
-        rt.check_cancel()
-        progress(5 + 85 * (iteration - 1) / max_iterations, f"K-Means iteration {iteration}")
-        assignments = rt.map(_assign_points, chunks, shared=centers)
-        counts = np.sum([part[0] for part in assignments], axis=0)
-        with np.errstate(over="raise", invalid="raise"):
-            sums = np.sum([part[1] for part in assignments], axis=0)
-            updated = centers.copy()
-            np.divide(sums, counts[:, None], out=updated, where=counts[:, None] != 0)
-            shift = float(np.linalg.norm(updated - centers, axis=1).max())
-        unchanged = np.array_equal(updated, centers)
-        centers = updated
-        if shift <= tolerance:
-            converged = True
-            break
+    unchanged = False
 
-    if not unchanged:
-        progress(93, "Scoring final cluster assignments")
-        assignments = rt.map(_assign_points, chunks, shared=centers)
-        counts = np.sum([part[0] for part in assignments], axis=0)
+    def run_iterations(data_ref=None):
+        nonlocal centers, converged, unchanged
+        assignments = None
+        counts = None
+        for iteration in range(1, max_iterations + 1):
+            rt.check_cancel()
+            progress(5 + 85 * (iteration - 1) / max_iterations, f"K-Means iteration {iteration}")
+            if data_ref is not None:
+                assignments = rt.map(_assign_slice, ranges, shared=centers, array=data_ref)
+            else:
+                assignments = rt.map(_assign_points, chunks, shared=centers)
+            counts = np.sum([part[0] for part in assignments], axis=0)
+            with np.errstate(over="raise", invalid="raise"):
+                sums = np.sum([part[1] for part in assignments], axis=0)
+                updated = centers.copy()
+                np.divide(sums, counts[:, None], out=updated, where=counts[:, None] != 0)
+                shift = float(np.linalg.norm(updated - centers, axis=1).max())
+            unchanged = np.array_equal(updated, centers)
+            centers = updated
+            if shift <= tolerance:
+                converged = True
+                break
+
+        if not unchanged:
+            progress(93, "Scoring final cluster assignments")
+            if data_ref is not None:
+                assignments = rt.map(_assign_slice, ranges, shared=centers, array=data_ref)
+            else:
+                assignments = rt.map(_assign_points, chunks, shared=centers)
+            counts = np.sum([part[0] for part in assignments], axis=0)
+        return iteration, assignments, counts
+
+    if use_shared:
+        with rt.share_array(points) as data_ref:
+            iteration, assignments, counts = run_iterations(data_ref)
+    else:
+        iteration, assignments, counts = run_iterations()
     inertia = math.fsum(part[2] for part in assignments)
     if not math.isfinite(inertia):
         raise ValueError("The point coordinates produce an unrepresentable clustering error.")
